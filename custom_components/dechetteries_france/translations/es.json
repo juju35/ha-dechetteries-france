@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "area": "Postal code or department",
+          "material": "Material code (e.g. bois, gravats, verre)",
+          "open_now": "Abierto"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Lugar"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    },
+    "error": {
+      "empty": "No matching location.",
+      "cannot_connect": "Directory unavailable."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Abierto",
+          "closed": "Cerrado"
+        }
+      }
+    }
+  }
+}
