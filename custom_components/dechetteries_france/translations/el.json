@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Ταχυδρομικός κώδικας ή νομός",
+          "material": "Είδος αποβλήτων (bois, gravats, verre…)",
           "open_now": "Ανοιχτό"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Η τοποθεσία έχει ήδη προστεθεί."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Δεν βρέθηκε σημείο.",
+      "cannot_connect": "Ο κατάλογος δεν είναι διαθέσιμος."
     }
   },
   "entity": {

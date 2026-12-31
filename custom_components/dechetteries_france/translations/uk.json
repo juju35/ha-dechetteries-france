@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Поштовий індекс або департамент",
+          "material": "Тип відходів (bois, gravats, verre…)",
           "open_now": "Відчинено"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Місце вже додано."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Нічого не знайдено.",
+      "cannot_connect": "Довідник недоступний."
     }
   },
   "entity": {

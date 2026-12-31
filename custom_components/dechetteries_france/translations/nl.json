@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Postcode of departement",
+          "material": "Afvalsoort (bois, gravats, verre…)",
           "open_now": "Open"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Deze locatie is al ingesteld."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Geen resultaten.",
+      "cannot_connect": "Register niet beschikbaar."
     }
   },
   "entity": {

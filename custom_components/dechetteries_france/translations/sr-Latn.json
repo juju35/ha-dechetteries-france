@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Poštanski broj ili departman",
+          "material": "Vrsta otpada (bois, gravats, verre…)",
           "open_now": "Otvoreno"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Mesto je već dodato."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Nema rezultata.",
+      "cannot_connect": "Imenik nije dostupan."
     }
   },
   "entity": {

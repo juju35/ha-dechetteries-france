@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Pasta indekss vai departaments",
+          "material": "Atkritumu veids (bois, gravats, verre…)",
           "open_now": "Atvērts"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Vieta jau ir pievienota."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Nav rezultātu.",
+      "cannot_connect": "Katalogs nav pieejams."
     }
   },
   "entity": {

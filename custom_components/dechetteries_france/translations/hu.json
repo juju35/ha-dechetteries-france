@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Irányítószám vagy megye",
+          "material": "Hulladéktípus (bois, gravats, verre…)",
           "open_now": "Nyitva"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "A hely már be van állítva."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Nincs találat.",
+      "cannot_connect": "A jegyzék nem érhető el."
     }
   },
   "entity": {

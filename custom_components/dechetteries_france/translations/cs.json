@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "PSČ nebo departement",
+          "material": "Druh odpadu (bois, gravats, verre…)",
           "open_now": "Otevřeno"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Místo je již přidáno."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Nic nenalezeno.",
+      "cannot_connect": "Adresář není dostupný."
     }
   },
   "entity": {

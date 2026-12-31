@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Kod pocztowy lub departament",
+          "material": "Rodzaj odpadów (bois, gravats, verre…)",
           "open_now": "Otwarte"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Ta lokalizacja jest już skonfigurowana."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Brak wyników.",
+      "cannot_connect": "Katalog niedostępny."
     }
   },
   "entity": {

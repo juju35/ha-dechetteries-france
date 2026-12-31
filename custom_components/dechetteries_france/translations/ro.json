@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Cod poștal sau departament",
+          "material": "Tip de deșeu (bois, gravats, verre…)",
           "open_now": "Deschis"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Locația este deja configurată."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Niciun rezultat.",
+      "cannot_connect": "Catalog indisponibil."
     }
   },
   "entity": {

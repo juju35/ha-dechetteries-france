@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Postnummer eller departement",
+          "material": "Avfallstyp (bois, gravats, verre…)",
           "open_now": "Öppet"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Platsen är redan tillagd."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Inga träffar.",
+      "cannot_connect": "Registret är inte tillgängligt."
     }
   },
   "entity": {

@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Postleitzahl oder Département",
+          "material": "Abfallart (bois, gravats, verre…)",
           "open_now": "Geöffnet"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Dieser Ort ist bereits eingerichtet."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Keine Treffer.",
+      "cannot_connect": "Verzeichnis nicht verfügbar."
     }
   },
   "entity": {

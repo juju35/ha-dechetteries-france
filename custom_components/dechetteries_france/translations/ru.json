@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Индекс или департамент",
+          "material": "Тип отходов (bois, gravats, verre…)",
           "open_now": "Открыто"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Место уже добавлено."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Ничего не найдено.",
+      "cannot_connect": "Справочник недоступен."
     }
   },
   "entity": {

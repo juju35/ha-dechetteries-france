@@ -3,8 +3,8 @@
     "step": {
       "user": {
         "data": {
-          "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
+          "area": "Поштански број или департман",
+          "material": "Врста отпада (bois, gravats, verre…)",
           "open_now": "Отворено"
         }
       },
@@ -16,11 +16,11 @@
       }
     },
     "abort": {
-      "already_configured": "This location is already configured."
+      "already_configured": "Место је већ додато."
     },
     "error": {
-      "empty": "No matching location.",
-      "cannot_connect": "Directory unavailable."
+      "empty": "Нема резултата.",
+      "cannot_connect": "Именик није доступан."
     }
   },
   "entity": {
