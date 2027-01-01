@@ -125,11 +125,14 @@ ha-card { display: block; overflow: hidden; position: relative; container: dfcar
 .banner { position: relative; height: 90px; overflow: hidden; display: flex; align-items: center; padding: 0 12px; gap: 10px; }
 .banner .scene { position: absolute; inset: 0 0 auto auto; width: max(100%, 520px); height: 90px; display: block; pointer-events: none; }
 /* On a narrow card, what stands at the left of the scene would pass under the title. */
-@container dfcard (max-width: 480px) {
+@container dfcard (max-width: 499px) {
   .scene .wide { display: none; }
 }
-@container dfcard (max-width: 420px) {
-  .scene .near { transform: translateX(26px); }
+@container dfcard (max-width: 460px) {
+  .scene .near { transform: translateX(58px); }
+}
+@container dfcard (max-width: 380px) {
+  .scene .near { transform: translateX(76px); }
 }
 /* It stops above the ground bar, which keeps one plain colour. */
 .banner .scrim {
@@ -296,7 +299,7 @@ function drawGate({ open, label, hour }) {
   return {
     sky: ["#c9e3f0", "#f8eedb"],
     back: cloud(330, 9, 0.5) + shape("M0 62Q140 44 260 54T520 62V84H0Z", "#b5d2a2"),
-    front: `<g class="wide">${tree(246, 72, 30) + board}</g><g class="near">` + tree(466, 70, 44) + tree(508, 72, 36) +
+    front: `<g class="wide">${board}</g><g class="near">` + tree(466, 70, 44) + tree(508, 72, 36) +
       line(times(20, (i) => `M${424 + i * 5.4} 82V58`), "#7f8b94", 0.8) + line("M424 59H520M424 78H520", "#7f8b94", 1.4) + lodge(open) + arm(open) +
       igloo(447, "#3f8f5b", "#2c6b42", "#8fd0a5", shape("M-1.4-14h2.8v2l1.4 1.6v3.6h-5.6v-3.6l1.4-1.6Z", "#3f8f5b")) +
       igloo(478, "#e0a72e", "#b57f17", "#fbe3a0", rect(-3, -13, 6, 5, "#e0a72e") + line("M-3-10.5h6", "#ffffff", 0.7)) +
