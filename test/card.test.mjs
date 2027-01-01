@@ -66,9 +66,25 @@ test("charter: 90 px header never enlarged, 40 px badge, 10 px tiles, no round h
   assert.match(CSS, /\.badge \{[^}]*width: 40px; height: 40px/);
   assert.match(CSS, /\.tile \{[^}]*border-radius: 10px/s);
   for (const night of [false, true]) {
-    const svg = drawScene({ night, uid: "t1" });
-    assert.doesNotMatch(svg, /radialGradient|undefined|NaN/);
+    for (const open of [true, false, null]) {
+      const svg = drawScene({ night, uid: "t1", open, label: "<Open>", hour: "18:00" });
+      assert.doesNotMatch(svg, /radialGradient|undefined|NaN|<Open>|@/);
+      assert.doesNotMatch(drawScene({ night, uid: "t2", open, label: "", hour: "" }), /t1/);
+    }
   }
+});
+
+test("the gate is open only when the centre is known to be open", () => {
+  const { registry } = load();
+  const art = (state) => {
+    const el = new (registry.get("dechetteries-france-card"))();
+    el.setConfig({ entity: "sensor.c" });
+    el.hass = hass(state ? { "sensor.c": { state, attributes: {} } } : {});
+    return el.parts().art.html;
+  };
+  assert.match(art("open"), /#3bd06f/);
+  assert.match(art("closed"), /#ff5a4a/);
+  for (const state of ["unknown", "unavailable", null]) assert.doesNotMatch(art(state), /#3bd06f|#ff5a4a/);
 });
 
 const CENTRE = {

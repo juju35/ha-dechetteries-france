@@ -123,7 +123,14 @@ ha-card { display: block; overflow: hidden; position: relative; container: dfcar
 .dark .tone-idle, .dark.tone-idle { --c: #9aa4b2; }
 
 .banner { position: relative; height: 90px; overflow: hidden; display: flex; align-items: center; padding: 0 12px; gap: 10px; }
-.banner .scene { position: absolute; inset: 0 0 auto auto; width: max(100%, 420px); height: 90px; display: block; pointer-events: none; }
+.banner .scene { position: absolute; inset: 0 0 auto auto; width: max(100%, 520px); height: 90px; display: block; pointer-events: none; }
+/* On a narrow card, what stands at the left of the scene would pass under the title. */
+@container dfcard (max-width: 480px) {
+  .scene .wide { display: none; }
+}
+@container dfcard (max-width: 420px) {
+  .scene .near { transform: translateX(26px); }
+}
 /* It stops above the ground bar, which keeps one plain colour. */
 .banner .scrim {
   position: absolute; inset: 0 0 8px; pointer-events: none;
@@ -199,25 +206,108 @@ a { color: var(--accent); }
 `;
 
 // The illustrated header, 90 px, by day and by night.
-function drawScene({ night, uid }) {
-const bin=(x,color,mark)=>`<g transform="translate(${x} 55)"><path fill="${color}" d="M0 0h44l-5 25H5Z"/><path d="M2 3h40M8 7l2 15m26-15-2 15" stroke="#1b3544" stroke-width="3" opacity=".35"/><path d="M1 0h42" stroke="#224555" stroke-width="3"/><rect x="14" y="6" width="16" height="14" rx="3" fill="#fff"/><path fill="none" stroke="#314854" stroke-width="1.6" d="${mark}"/></g>`;
-const van=`<g transform="translate(230 51)"><path fill="#f3f5e8" d="M0 24V2h34v6h12l9 10v6Z"/><path fill="#486579" d="M37 10h8l6 7H37Z"/><path stroke="#208572" stroke-width="3" d="M1 17h30"/><circle cx="11" cy="24" r="6" fill="#1e3341"/><circle cx="43" cy="24" r="6" fill="#1e3341"/><path stroke="#c3d6da" stroke-width="4" d="M9 24h4m28 0h4"/></g>`;
-return `<svg xmlns="http://www.w3.org/2000/svg" class="scene" viewBox="0 0 420 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-<defs><linearGradient id="${uid}"><stop stop-color="${night?'#192a38':'#effaf5'}"/><stop offset="1" stop-color="${night?'#28466e':'#8ad6ec'}"/></linearGradient></defs>
-<path fill="${night ? '#192a38' : '#effaf5'}" d="M-1600 0H1V90H-1600z"/>
-<path fill="url(#${uid})" d="M0 0h420v90H0z"/>
-<circle cx="266" cy="22" r="13" fill="${night?'#fdf6cf':'#ffce68'}"/>
-<path stroke="${night?'#8aa5ba':'#f2ffff'}" stroke-linecap="round" stroke-width="3" d="M197 27h39m-20-4h11m82-11h29"/>
-<path d="M130 82Q246 23 420 41v43Z" fill="${night?'#265559':'#7bbb8b'}"/>
-<path fill="${night?'#36526b':'#ebf3ee'}" d="M292 19h119v50H292z"/>
-<path fill="#284555" d="M284 18h136v6H284zM301 34h35v34h-35zm39 0h35v34h-35zm39 0h25v34h-25z"/>
-<path stroke="${night?'#ffd88d':'#529490'}" stroke-width="4" d="M303 29h32m6 0h32m7 0h23"/>
-<path d="M152 83L271 62h149v23Z" fill="${night?'#384352':'#91a3a9'}"/>
-<path d="M184 81l77-13" stroke="white" stroke-dasharray="9 6"/>
-${van}
-${bin(288,'#feb43b','M17 11l5-3 5 3-5 3Z M17 11v5l5 2 5-2v-5m-5 3v4')+bin(332,'#2cb69f','M21 8h2v3l2 2v5h-6v-5l2-2Z')+bin(376,'#5e93dd','M18 9h8v8h-8zM20 12h4m-4 2h4')}
-<path d="M-1600 84H420v6H-1600z" fill="#234a52"/></svg>`;
+// Small drawing kit of the header's scene: shapes, trees, clouds, grounds, and the night.
+let seed = 1;
+const srand = (value) => {
+  seed = value;
+};
+// A colour by night: the sky, the wall and the distance (`back`) go deep blue, the objects are only dimmed.
+const nightColour = (hex, back) => {
+  const rgb = [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+  const light = (rgb[0] + rgb[1] + rgb[2]) / 3;
+  const sky = rgb[2] - rgb[0] > 22 && light > 172;
+  const [keep, to, mix] = back || sky ? [0.3, [22, 36, 70], 0.42] : [light > 205 ? 0.62 : 0.7, [26, 36, 62], 0.13];
+  return `#${rgb.map((v, i) => Math.round(v * keep * (1 - mix) + to[i] * mix).toString(16).padStart(2, "0")).join("")}`;
+};
+const tone = (svg, night, back) => (night ? svg.replace(/#[0-9a-f]{6}\b/gi, (hex) => nightColour(hex, back)) : svg);
+const rnd = (a = 0, b = 1) => {
+  seed = (seed * 16807) % 2147483647;
+  return a + (b - a) * (seed / 2147483647);
+};
+const round = (v) => +v.toFixed(1);
+const shape = (d, fill, extra = "") => `<path d="${d}" fill="${fill}" ${extra}/>`;
+const line = (d, stroke, w = 1, extra = "") => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const rect = (x, y, w, h, fill, rx = 0, extra = "") => `<rect x="${round(x)}" y="${round(y)}" width="${round(w)}" height="${round(h)}" fill="${fill}"${rx ? ` rx="${rx}"` : ""} ${extra}/>`;
+const disc = (x, y, r, fill, extra = "") => `<circle cx="${round(x)}" cy="${round(y)}" r="${round(r)}" fill="${fill}" ${extra}/>`;
+const oval = (x, y, rx, ry, fill, extra = "") => `<ellipse cx="${round(x)}" cy="${round(y)}" rx="${round(rx)}" ry="${round(ry)}" fill="${fill}" ${extra}/>`;
+const text = (x, y, size, fill, value, extra = "") => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-family="Roboto,Arial,sans-serif" font-weight="700" text-anchor="middle" ${extra}>${value}</text>`;
+const place = (x, y, body, s = 1, rot = 0) => `<g transform="translate(${round(x)} ${round(y)})${s !== 1 ? ` scale(${s})` : ""}${rot ? ` rotate(${rot})` : ""}">${body}</g>`;
+const shadow = (x, y, rx, o = 0.22) => oval(x, y, rx, 1.7, "#1b2430", `opacity="${o}"`);
+const times = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join("");
+const blob = (x, y, r, c, k = 9) => {
+  const p = Array.from({ length: k }, (_, i) => { const a = (i / k) * 6.283; const q = r * rnd(0.86, 1.08); return [x +
+    Math.cos(a) * q, y + Math.sin(a) * q * 0.84]; });
+  return shape(`M${p.map((a, i) => { const b = p[(i + 1) % k]; const m = [(a[0] + b[0]) / 2 + (a[0] + b[0] - 2 * x) * 0.16, (a[1] + b[1]) / 2 + (a[1] + b[1] - 2 * y) * 0.16]; return `${i ? "" : `${round(a[0])} ${round(a[1])}`}Q${round(m[0])} ${round(m[1])} ${round(b[0])} ${round(b[1])}`; }).join("")}Z`, c);
+};
+const leaves = (x, y, r, [d, m, l, hl]) =>
+  blob(x, y + r * 0.1, r, d, 11) + blob(x - r * 0.38, y + r * 0.1, r * 0.6, m) + blob(x + r * 0.36, y - r * 0.05, r * 0.58, m) +
+    blob(x - r * 0.12, y - r * 0.38, r * 0.56, l) +
+  times(Math.round(r * 1.3), () => { const a = rnd(0, 6.28), q = rnd(0, 0.84) * r; const X = x + Math.cos(a) * q, Y = y +
+    Math.sin(a) * q * 0.8; return shape(`M${round(X)} ${round(Y)}q1.1-1.3 2.2 0q-1.1 1.1-2.2 0`, Y < y ? hl : m); });
+const GREEN = ["#3c6b35", "#4f8741", "#6da352", "#93c26c"];
+const tree = (x, base, h, pal = GREEN) => {
+  const r = h * 0.33, top = base - h + r, w = h * 0.055;
+  return shadow(x, base, r * 0.8) + shape(`M${round(x - w * 1.5)} ${base}Q${round(x - w * 0.6)} ${round(base - h * 0.15)} ${round(x - w * 0.7)} ${round(top)}H${round(x + w * 0.7)}Q${round(x + w * 0.5)} ${round(base - h * 0.15)} ${round(x + w * 1.6)} ${base}Z`, "#7a5638") +
+    line(`M${x} ${round(base - h * 0.3)}L${round(x - r * 0.6)} ${round(top + r * 0.2)}M${x} ${round(base - h * 0.34)}L${round(x + r * 0.6)} ${round(top + r * 0.05)}`, "#7a5638", w * 0.7) +
+      line(`M${round(x - w * 0.3)} ${round(base - 2)}V${round(top + r)}`, "#9b7450", w * 0.35) +
+    leaves(x - r * 0.55, top + r * 0.25, r * 0.66, pal) + leaves(x + r * 0.58, top + r * 0.16, r * 0.66, pal) +
+      leaves(x, top - r * 0.12, r * 0.85, pal);
+};
+const cloud = (x, y, s = 1) => place(x, y, shape("M-22 6Q-27 5-25 0Q-22-5-16-3Q-13-11-4-9Q3-15 11-8Q19-9 19-2Q26-1 24 4Q22 7 17 6Z", "#ffffff") +
+  shape("M-23 4.6Q-14 2-6 4Q4 1 12 3.6Q19 2 24.4 3.4Q22 7 17 6H-22Q-23.5 5.8-23 4.6Z", "#cfdbe6") + line("M-15-2Q-11-6-6-4M2-7Q7-9 11-5", "#e6eef5", 1), s);
+const paving = (a = "#a9aeb3", l = "#7d848b") => rect(0, 82, 520, 8, a) + rect(0, 82, 520, 1.6, "#d3d7da") + line(`M0 86.4H520${times(33, (i) => `M${i * 16} 83.6v2.8M${i * 16 + 8} 86.4v3.6`)}`, l, 0.6);
+const stars = (k = 26) => { srand(5); return times(k, () => disc(rnd(180, 515), rnd(3, 34), rnd(0.35, 0.9), "#f4efd0")); };
+const moon = (x, y) => disc(x, y, 6.5, "#f3ecc8") + disc(x - 2, y - 1.5, 1.3, "#ddd3a6") + disc(x + 2, y + 2, 0.9, "#ddd3a6") + disc(x + 2.4, y - 2.4, 0.6, "#ddd3a6");
+const lg = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+
+// The scene is never enlarged: on a card wider than 520 px, its wall and its ground go on to the left.
+// It is drawn once per state and per lighting: « @ » stands for the id of the card, so that several share a page.
+const drawn = new Map();
+function sceneSvg(draw, { night, uid, ...state }) {
+  const key = JSON.stringify([night, state]);
+  if (!drawn.has(key)) {
+    if (drawn.size > 40) drawn.clear();
+    const { sky, back, front, ground, light, moon: at } = draw(state);
+    drawn.set(
+      key,
+      `<svg class="scene" viewBox="0 0 520 90" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    ${tone(`<defs>${lg("@sky", ...sky)}</defs><g id="@wall"><rect width="520" height="90" fill="url(#@sky)"/>${back}</g>`, night, true)}<g id="@ground">${tone(ground, night)}</g>
+    ${[1, 2, 3].map((i) => `<use href="#@wall" x="${-519.5 * i}"/><use href="#@ground" x="${-519.5 * i}"/>`).join("")}
+    ${night ? stars() + moon(...at) : ""}${tone(front, night)}${light?.(night) ?? ""}
+  </svg>`,
+    );
+  }
+  return drawn.get(key).replaceAll("@", uid);
 }
+
+// The gate of the centre. `open`: true, false, or null when nobody knows; `label` and `hour` are written on the sign.
+function drawGate({ open, label, hour }) {
+  srand(511);
+  const igloo = (x, c, d, hi, m) => place(x, 82, shadow(0, 0, 16, 0.3) + shape("M-15 0Q-17-24-8-31Q0-36 8-31Q17-24 15 0Z", c) + shape("M6-32.4Q17-25 15 0H7Q11-20 6-32.4Z", d) + shape("M-11-5Q-12-22-6-28.6L-3.6-29Q-9-20-8-5Z", hi, 'opacity=".7"') + disc(0, -23, 4.4, "#22303a") + disc(0, -23, 4.4, "none", `stroke="${hi}" stroke-width="1"`) + rect(-6, -15, 12, 9, "#ffffff", 1) + m + line("M-2-33.6q2-4 4 0", "#5a6771", 1.4));
+  const lodge = (open) => place(392, 82, shadow(0, 0, 36, 0.3) + rect(-32, -46, 64, 46, "#f1e6d2") + times(8, (i) => line(`M-32 ${-40 + i * 5.6}H32`, "#ddcfb4", 0.5)) + shape("M-38-46L-30-56H32L40-46Z", "#3f7f6b") + shape("M-38-46H40V-43.4H-38Z", "#2c5f50") + rect(-26, -37, 28, 18, "#5a6771", 1) + rect(-24.6, -35.6, 25.2, 15.2, "#bfe3f2") + (open ? disc(-12, -27.4, 3.4, "#e8b48c") + shape("M-19-20.4Q-18-25-12-25T-5-20.4Z", "#e0862a") + shape("M-15.6-28.6Q-12-33-8.4-28.6Z", "#4b3a2c") : rect(-24.6, -35.6, 25.2, 15.2, "#aab5bd") + times(5, (i) => rect(-24.6, -33 + i * 2.8, 25.2, 0.7, "#7f8b94"))) + rect(-28, -19, 32, 2.4, "#c9a873") + rect(9, -33, 17, 33, "#3f7f6b", 0.6) + rect(11, -30, 13, 12, "#bfe3f2", 0.6) + disc(12.4, -14, 1, "#f2b632") + times(3, (i) => rect(-24 + i * 9, -15.6, 7, 4, ["#e78ab0", "#f2b632", "#e78ab0"][i], 1)) + rect(-25, -12, 26, 4, "#a8713f", 0.6));
+  const arm = (open) => place(350, 82, rect(-5, -26, 10, 26, "#f2f4f5", 1.4) + rect(-5, -26, 10, 2.6, "#39424b", 1) + place(0, -21, rect(-3, -2.4, 40, 4.8, "#ffffff", 1.6) + times(3, (i) => rect(7 + i * 11, -2.4, 5.5, 4.8, "#d23b2e")) + rect(-10, -3, 8, 6, "#39424b", 1), 1, open ? -76 : 180) + disc(0, -21, 2.6, "#39424b"));
+  // A text that would not be readable on the sign is left out.
+  const fit = (y, most, fill, value) => {
+    const size = Math.min(most, 62 / Math.max(1, value.length));
+    return value && size >= 4.4 ? text(290, y, round(size), fill, esc(value)) : "";
+  };
+  const board = place(290, 82, line("M-16 0V-20M16 0V-20", "#6c7d89", 2) + rect(-22, -58, 44, 39, "#1f5f4c", 2) + rect(-20.4, -56.4, 40.8, 35.8, "none", 1.4, 'stroke="#cfe6da" stroke-width=".7"') + shape("M0-54L4-47.6H-4ZM-5.6-46L-9-40H-2.4ZM5.6-46L2.4-40H9Z", "#8fd09c"));
+  const lamp = open ? "#3bd06f" : open === false ? "#ff5a4a" : "#9aa4ae";
+  return {
+    sky: ["#c9e3f0", "#f8eedb"],
+    back: cloud(330, 9, 0.5) + shape("M0 62Q140 44 260 54T520 62V84H0Z", "#b5d2a2"),
+    front: `<g class="wide">${tree(246, 72, 30) + board}</g><g class="near">` + tree(466, 70, 44) + tree(508, 72, 36) +
+      line(times(20, (i) => `M${424 + i * 5.4} 82V58`), "#7f8b94", 0.8) + line("M424 59H520M424 78H520", "#7f8b94", 1.4) + lodge(open) + arm(open) +
+      igloo(447, "#3f8f5b", "#2c6b42", "#8fd0a5", shape("M-1.4-14h2.8v2l1.4 1.6v3.6h-5.6v-3.6l1.4-1.6Z", "#3f8f5b")) +
+      igloo(478, "#e0a72e", "#b57f17", "#fbe3a0", rect(-3, -13, 6, 5, "#e0a72e") + line("M-3-10.5h6", "#ffffff", 0.7)) +
+      igloo(508, "#3a7ab0", "#285a85", "#9cc6e6", rect(-3, -13.4, 6, 6, "#3a7ab0") + line("M-1.6-11.6h3.2M-1.6-9.6h3.2", "#ffffff", 0.7)) + "</g>",
+    ground: paving("#9aa1a6", "#737b81"),
+    light: (night) => `<g class="near">${disc(350, 52.6, 2.6, lamp) + (night ? disc(401, 42, 2, "#ffe7a8") + shape("M401 42L388 82H420Z", "#ffe7a8", 'opacity=".16"') : "")}</g><g class="wide">${fit(52.6, 7, open ? "#9be8b6" : open === false ? "#ff9a8c" : "#cfd8dd", label) + fit(60, 5.6, "#eaf5ef", hour && `→ ${hour}`)}</g>`,
+    moon: [262, 13],
+  };
+}
+
+const drawScene = (state) => sceneSvg(drawGate, state);
 
 const esc = (v) => String(v ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const words = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("-")[0]] || STRINGS.en;
@@ -420,12 +510,18 @@ class FullCard extends CardBase {
     const entity = this._hass.states?.[id];
     const a = entity?.attributes || {};
     const state = entity?.state;
+    const known = Boolean(state) && !["unknown", "unavailable"].includes(state);
     return {
       tone: state === "open" ? "ok" : "idle",
       title: this._config.title || a.friendly_name || id || "—",
       pill: entity ? this._hass.formatEntityState?.(entity) ?? state : "—",
       sub: a.next_change ? t.until.replace("{time}", this._when(a.next_change)) : a.address,
-      scene: {},
+      // Open, closed, or not known.
+      scene: {
+        open: known ? state === "open" : null,
+        label: known ? this._hass.formatEntityState?.(entity) ?? state : "",
+        hour: a.next_change ? this._when(a.next_change) : "",
+      },
       body: () => this._details(id, a),
     };
   }

@@ -21,6 +21,7 @@ Is the recycling centre open, until when, and does it take what you want to drop
 - **Accepted waste**, address, phone, website and access for professionals, when they are listed
 - **Search by postal code or department**, and by waste to drop off
 - **One download a day** for all your centres, from the [national directory](https://dechetterie-horaires.fr/donnees/); the last copy is kept when the site does not answer
+- **A header that follows the state**: the gate, the counter and the sign are open or closed like the centre
 - **Full and mini cards**, 22 languages, diagnostics without the place
 
 The schedule is the listed one: exceptional closures and local admission rules are to be checked with the operator. Without a readable schedule, the state is unknown. Overseas, the schedule is not evaluated.
