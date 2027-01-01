@@ -12,40 +12,88 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/custom_components/dechetteries_france/brand/icon.png" alt="Recycling Centres France" width="120"></p>
 
-<p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-dechetteries-france">Star on GitHub</a></p>
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-dechetteries-france">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
 
-Is the recycling centre open, until when, and does it take what you want to drop off?
+Is the recycling centre open, until when, and does it take what you want to drop off? The French recycling centres in Home Assistant, from the [national directory](https://dechetterie-horaires.fr/donnees/), with Lovelace cards included.
+
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-dechetteries-france&category=integration)
+
+| Card | Type | What it shows |
+|---|---|---|
+| [Recycling Centre](#recycling-centre) | `custom:dechetteries-france-card` | Open or closed, the times of the next seven days, the accepted waste and the address |
+| [Recycling Centre Mini](#recycling-centre-mini) | `custom:dechetteries-france-mini-card` | The illustrated header, with a zoom to the full card |
+
+| Recycling Centre | Recycling Centre Mini |
+|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/card-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/card.png" alt="Recycling Centre card" width="400"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/mini-dark.png"><img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/mini.png" alt="Recycling Centre Mini card" width="380"></picture> |
+
+## Features
 
 - **Open or closed now**, checked every minute against the listed schedule, French holidays included, with the time of the next change
 - **The times of the next seven days**, in clear
 - **Accepted waste**, address, phone, website and access for professionals, when they are listed
 - **Search by postal code or department**, and by waste to drop off
-- **One download a day** for all your centres, from the [national directory](https://dechetterie-horaires.fr/donnees/); the last copy is kept when the site does not answer
+- **Several centres**: one device per centre, one download a day for all of them
+- **Diagnostics without the place**
+- **Full and mini cards**, shipped with the integration and added to the dashboards by themselves, with a visual editor
+- French, English, German, Spanish, Italian, Dutch, European Portuguese, Polish, Serbian (Cyrillic and Latin), Romanian, Danish, Swedish, Bulgarian, Russian, Ukrainian, Hungarian, Slovak, Czech, Slovenian, Latvian and Greek
+
+### Recycling Centre
+
 - **A header that follows the state**: the gate, the counter and the sign are open or closed like the centre
-- **Full and mini cards**, 22 languages, diagnostics without the place
+- The state and its next change, the week, the accepted waste, then the address, the phone and the website
 
-The schedule is the listed one: exceptional closures and local admission rules are to be checked with the operator. Without a readable schedule, the state is unknown. Overseas, the schedule is not evaluated.
+### Recycling Centre Mini
 
-Data © contributeurs OpenStreetMap ; ADEME – SINOE® ; ADEME – Que faire de mes objets et déchets. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The data is fetched at runtime and is not included in the repository.
+- The same header, alone
+- A button unfolds the full card, and folds it back, as does a click anywhere else
+
+> [!NOTE]
+> The schedule is the listed one: exceptional closures and local admission rules are to be checked with the operator. Without a readable schedule, the state is unknown. Overseas, the schedule is not evaluated.
+
+## Prerequisites
+
+- Home Assistant 2025.8.0 or newer
+- Outbound access to `dechetterie-horaires.fr`
+- A recycling centre in France
 
 <!-- ha-marketplace:exclude-start -->
 ## Installation
 
+### Via the Marketplace (recommended)
+
+Click the button below to add the repository directly:
+
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-dechetteries-france&category=integration)
 
-After the first release, open **Settings → Marketplace → Custom repositories** and add `https://github.com/juju35/ha-dechetteries-france` as **integration**. Install **Recycling Centres France** and restart Home Assistant.
+Then click **Install** and restart Home Assistant.
 
-### Manual installation
+Or manually:
 
-Copy the integration folder under `custom_components` and restart.
+1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
+2. Add `https://github.com/juju35/ha-dechetteries-france` — Type: **Integration**
+3. Open **Recycling Centres France** and click **Install**
+4. Restart Home Assistant
 
+The cards are part of the integration: refresh the browser after the restart.
+
+### Manual
+
+1. Download `dechetteries_france.zip` from the [latest release](https://github.com/juju35/ha-dechetteries-france/releases/latest)
+2. Extract it into `/config/custom_components/dechetteries_france/`
+3. Restart Home Assistant
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-In **Settings → Devices & services**, add **Recycling Centres France**, enter a postal code or a department, and the waste to drop off if you wish, then choose the centre. Repeat for another one.
+Go to **Settings → Devices & services → Add integration** and search for **Recycling Centres France**. Enter a postal code or a department, and the waste to drop off if you wish, then choose the centre. Add the integration again for another one.
 
-| Attribute of the sensor | Content |
+### Sensor
+
+One sensor per centre says whether it is open. Its attributes:
+
+| Attribute | Content |
 |---|---|
 | `next_change` | When it opens or closes next |
 | `week` | The times of today and the six days after |
@@ -53,16 +101,21 @@ In **Settings → Devices & services**, add **Recycling Centres France**, enter 
 | `materials` | The accepted waste |
 | `address`, `phone`, `website`, `professional_access` | When they are listed |
 
-## Dashboard
+### Cards
 
-The card is added to the dashboards by itself. Choose the sensor in the visual editor.
+Add the card from the card picker and choose the sensor in the visual editor. In YAML:
 
 ```yaml
 type: custom:dechetteries-france-card
 entity: sensor.centre
 ```
 
-`custom:dechetteries-france-mini-card` shows the header alone: a button unfolds the full card, a click elsewhere folds it back.
+```yaml
+type: custom:dechetteries-france-mini-card
+entity: sensor.centre
+```
+
+### Options reference
 
 | Option | Card | Default | Description |
 |---|---|---|---|
@@ -72,28 +125,57 @@ entity: sensor.centre
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | The button that unfolds the full card |
 
+## Screenshots
+
+### Recycling Centre
+
 | Light | Dark |
-| --- | --- |
-| ![Full](https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/card.png) | ![Full dark](https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/card-dark.png) |
-| ![Mini](https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/mini.png) | ![Mini dark](https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/mini-dark.png) |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/card.png" alt="Recycling Centre" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/card-dark.png" alt="Recycling Centre, dark theme" width="400"> |
 
-## Development
+### Recycling Centre Mini
 
-Enable debug logging temporarily in configuration.yaml and remove it after troubleshooting.
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/mini.png" alt="Recycling Centre Mini" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/mini-dark.png" alt="Recycling Centre Mini, dark theme" width="380"> |
+
+## How it works
+
+The whole directory is downloaded once a day, for all your centres, and searched in Home Assistant: your postal code and your centre are sent to nobody. Each centre then evaluates its schedule every minute, in the time of Paris. When the site does not answer, the last copy is kept.
+
+Data © contributeurs OpenStreetMap ; ADEME – SINOE® ; ADEME – Que faire de mes objets et déchets. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It is fetched at runtime and is not included in the repository.
+
+To debug:
 
 ```yaml
 logger:
+  default: warning
   logs:
     custom_components.dechetteries_france: debug
 ```
 
-Install `requirements_test.txt`, run `pytest` and `node --test test/*.test.mjs`. Generate mock captures with `python scripts/screenshots.py`.
+## Development
 
-[Report a problem](https://github.com/juju35/ha-dechetteries-france/issues) · [Discussions](https://github.com/juju35/homeassistant-projects/discussions)
+```bash
+pip install -r requirements_test.txt
+uvx ruff check .
+uvx ruff format --check .
+pytest
+node --test test/*.test.mjs
+python scripts/screenshots.py   # the captures, with mock data (needs Playwright)
+```
+
+The integration is in `custom_components/dechetteries_france/`, its cards in `custom_components/dechetteries_france/frontend/dechetteries-france-card.js`. The CI runs the tests on the latest Home Assistant and on 2025.8.0, the oldest supported. The **Screenshots** workflow renders the captures on the pull requests: do not commit them by hand.
+
+### Releasing
+
+1. Bump `version` in `custom_components/dechetteries_france/manifest.json`, `VERSION` in `custom_components/dechetteries_france/const.py` and `DECHETTERIES_FRANCE_CARD_VERSION` in `custom_components/dechetteries_france/frontend/dechetteries-france-card.js`
+2. Add a `## <version> - <date>` section at the top of [CHANGELOG.md](https://github.com/juju35/ha-dechetteries-france/blob/main/CHANGELOG.md)
+3. Merge to `main`, then run the **Release** workflow by hand (`gh workflow run release.yml`)
 
 ## Translations
 
-Home Assistant loads translations for setup and sensor states in 22 languages. Published names and source data retain their original wording.
+The integration and its cards follow the language of Home Assistant; what the directory publishes stays as written. Currently supported:
 
 | Language | Code |
 |---|---|
@@ -101,24 +183,24 @@ Home Assistant loads translations for setup and sensor states in 22 languages. P
 | English | `en` |
 | Deutsch | `de` |
 | Español | `es` |
+| Српски (Serbian, Cyrillic) | `sr` |
+| Srpski (Serbian, Latin) | `sr-Latn` |
 | Italiano | `it` |
 | Nederlands | `nl` |
 | Português (Portugal) | `pt` |
 | Polski | `pl` |
-| Serbian (Cyrillic) | `sr` |
-| Serbian (Latin) | `sr-Latn` |
-| Romanian | `ro` |
-| Danish | `da` |
-| Swedish | `sv` |
-| Bulgarian | `bg` |
-| Russian | `ru` |
-| Ukrainian | `uk` |
-| Hungarian | `hu` |
-| Slovak | `sk` |
-| Czech | `cs` |
-| Slovenian | `sl` |
-| Latvian | `lv` |
-| Greek | `el` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
 
 Contributions for additional languages are welcome!
 
