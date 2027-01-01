@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Código postal o departamento",
+          "material": "Residuos admitidos"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Lugar"
+        }
+      }
+    },
+    "error": {
+      "empty": "Sin resultados.",
+      "invalid_area": "Introduzca un código postal o un número de departamento."
+    },
+    "abort": {
+      "already_configured": "Este lugar ya está configurado.",
+      "cannot_connect": "Directorio no disponible."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Amianto",
+        "bois": "Madera",
+        "cartons": "Cartón",
+        "dangereux": "Residuos peligrosos",
+        "deee": "Aparatos eléctricos",
+        "encombrants": "Voluminosos",
+        "gravats": "Escombros",
+        "huiles": "Aceites",
+        "metaux": "Metales",
+        "meubles": "Muebles",
+        "piles": "Pilas",
+        "plastiques": "Plásticos",
+        "platre": "Yeso",
+        "pneus": "Neumáticos",
+        "textiles": "Textiles",
+        "verre": "Vidrio",
+        "verts": "Residuos de jardín"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Abierto",
+          "closed": "Cerrado"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Dirección"
+          },
+          "hours": {
+            "name": "Horario"
+          },
+          "materials": {
+            "name": "Residuos admitidos",
+            "state": {
+              "amiante": "Amianto",
+              "bois": "Madera",
+              "cartons": "Cartón",
+              "dangereux": "Residuos peligrosos",
+              "deee": "Aparatos eléctricos",
+              "encombrants": "Voluminosos",
+              "gravats": "Escombros",
+              "huiles": "Aceites",
+              "metaux": "Metales",
+              "meubles": "Muebles",
+              "piles": "Pilas",
+              "plastiques": "Plásticos",
+              "platre": "Yeso",
+              "pneus": "Neumáticos",
+              "textiles": "Textiles",
+              "verre": "Vidrio",
+              "verts": "Residuos de jardín"
+            }
+          },
+          "next_change": {
+            "name": "Próximo cambio"
+          },
+          "phone": {
+            "name": "Teléfono"
+          },
+          "professional_access": {
+            "name": "Acceso a profesionales",
+            "state": {
+              "true": "Sí",
+              "false": "No"
+            }
+          }
+        }
+      }
+    }
+  }
+}

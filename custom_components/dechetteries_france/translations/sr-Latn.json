@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Poštanski broj ili departman",
+          "material": "Prihvaćeni otpad"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Mesto"
+        }
+      }
+    },
+    "error": {
+      "empty": "Nema rezultata.",
+      "invalid_area": "Unesite poštanski broj ili broj departmana."
+    },
+    "abort": {
+      "already_configured": "Mesto je već dodato.",
+      "cannot_connect": "Imenik nije dostupan."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Azbest",
+        "bois": "Drvo",
+        "cartons": "Karton",
+        "dangereux": "Opasan otpad",
+        "deee": "Električni uređaji",
+        "encombrants": "Kabasti otpad",
+        "gravats": "Građevinski šut",
+        "huiles": "Ulja",
+        "metaux": "Metali",
+        "meubles": "Nameštaj",
+        "piles": "Baterije",
+        "plastiques": "Plastika",
+        "platre": "Gips",
+        "pneus": "Gume",
+        "textiles": "Tekstil",
+        "verre": "Staklo",
+        "verts": "Zeleni otpad"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Otvoreno",
+          "closed": "Zatvoreno"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adresa"
+          },
+          "hours": {
+            "name": "Radno vreme"
+          },
+          "materials": {
+            "name": "Prihvaćeni otpad",
+            "state": {
+              "amiante": "Azbest",
+              "bois": "Drvo",
+              "cartons": "Karton",
+              "dangereux": "Opasan otpad",
+              "deee": "Električni uređaji",
+              "encombrants": "Kabasti otpad",
+              "gravats": "Građevinski šut",
+              "huiles": "Ulja",
+              "metaux": "Metali",
+              "meubles": "Nameštaj",
+              "piles": "Baterije",
+              "plastiques": "Plastika",
+              "platre": "Gips",
+              "pneus": "Gume",
+              "textiles": "Tekstil",
+              "verre": "Staklo",
+              "verts": "Zeleni otpad"
+            }
+          },
+          "next_change": {
+            "name": "Sledeća promena"
+          },
+          "phone": {
+            "name": "Telefon"
+          },
+          "professional_access": {
+            "name": "Za firme",
+            "state": {
+              "true": "Da",
+              "false": "Ne"
+            }
+          }
+        }
+      }
+    }
+  }
+}

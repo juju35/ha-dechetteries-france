@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Irányítószám vagy megye",
+          "material": "Átvett hulladék"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Hely"
+        }
+      }
+    },
+    "error": {
+      "empty": "Nincs találat.",
+      "invalid_area": "Adjon meg egy irányítószámot vagy megyeszámot."
+    },
+    "abort": {
+      "already_configured": "A hely már be van állítva.",
+      "cannot_connect": "A jegyzék nem érhető el."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Azbeszt",
+        "bois": "Fa",
+        "cartons": "Karton",
+        "dangereux": "Veszélyes hulladék",
+        "deee": "Elektromos készülékek",
+        "encombrants": "Lomtalanítás",
+        "gravats": "Törmelék",
+        "huiles": "Olajok",
+        "metaux": "Fémek",
+        "meubles": "Bútorok",
+        "piles": "Elemek",
+        "plastiques": "Műanyagok",
+        "platre": "Gipsz",
+        "pneus": "Gumiabroncsok",
+        "textiles": "Textíliák",
+        "verre": "Üveg",
+        "verts": "Zöldhulladék"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Nyitva",
+          "closed": "Zárva"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Cím"
+          },
+          "hours": {
+            "name": "Nyitvatartás"
+          },
+          "materials": {
+            "name": "Átvett hulladék",
+            "state": {
+              "amiante": "Azbeszt",
+              "bois": "Fa",
+              "cartons": "Karton",
+              "dangereux": "Veszélyes hulladék",
+              "deee": "Elektromos készülékek",
+              "encombrants": "Lomtalanítás",
+              "gravats": "Törmelék",
+              "huiles": "Olajok",
+              "metaux": "Fémek",
+              "meubles": "Bútorok",
+              "piles": "Elemek",
+              "plastiques": "Műanyagok",
+              "platre": "Gipsz",
+              "pneus": "Gumiabroncsok",
+              "textiles": "Textíliák",
+              "verre": "Üveg",
+              "verts": "Zöldhulladék"
+            }
+          },
+          "next_change": {
+            "name": "Következő változás"
+          },
+          "phone": {
+            "name": "Telefon"
+          },
+          "professional_access": {
+            "name": "Cégek számára",
+            "state": {
+              "true": "Igen",
+              "false": "Nem"
+            }
+          }
+        }
+      }
+    }
+  }
+}

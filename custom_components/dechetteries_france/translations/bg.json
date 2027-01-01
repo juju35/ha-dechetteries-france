@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Пощенски код или департамент",
+          "material": "Приемани отпадъци"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Място"
+        }
+      }
+    },
+    "error": {
+      "empty": "Няма резултати.",
+      "invalid_area": "Въведете пощенски код или номер на департамент."
+    },
+    "abort": {
+      "already_configured": "Мястото вече е добавено.",
+      "cannot_connect": "Указателят е недостъпен."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Азбест",
+        "bois": "Дървесина",
+        "cartons": "Картон",
+        "dangereux": "Опасни отпадъци",
+        "deee": "Електроуреди",
+        "encombrants": "Едрогабаритни отпадъци",
+        "gravats": "Строителни отпадъци",
+        "huiles": "Масла",
+        "metaux": "Метали",
+        "meubles": "Мебели",
+        "piles": "Батерии",
+        "plastiques": "Пластмаси",
+        "platre": "Гипс",
+        "pneus": "Гуми",
+        "textiles": "Текстил",
+        "verre": "Стъкло",
+        "verts": "Зелени отпадъци"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Отворено",
+          "closed": "Затворено"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Адрес"
+          },
+          "hours": {
+            "name": "Работно време"
+          },
+          "materials": {
+            "name": "Приемани отпадъци",
+            "state": {
+              "amiante": "Азбест",
+              "bois": "Дървесина",
+              "cartons": "Картон",
+              "dangereux": "Опасни отпадъци",
+              "deee": "Електроуреди",
+              "encombrants": "Едрогабаритни отпадъци",
+              "gravats": "Строителни отпадъци",
+              "huiles": "Масла",
+              "metaux": "Метали",
+              "meubles": "Мебели",
+              "piles": "Батерии",
+              "plastiques": "Пластмаси",
+              "platre": "Гипс",
+              "pneus": "Гуми",
+              "textiles": "Текстил",
+              "verre": "Стъкло",
+              "verts": "Зелени отпадъци"
+            }
+          },
+          "next_change": {
+            "name": "Следваща промяна"
+          },
+          "phone": {
+            "name": "Телефон"
+          },
+          "professional_access": {
+            "name": "Достъп за фирми",
+            "state": {
+              "true": "Да",
+              "false": "Не"
+            }
+          }
+        }
+      }
+    }
+  }
+}

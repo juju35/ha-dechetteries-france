@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Postnummer eller departement",
+          "material": "Modtaget affald"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Sted"
+        }
+      }
+    },
+    "error": {
+      "empty": "Ingen resultater.",
+      "invalid_area": "Indtast et postnummer eller et departementsnummer."
+    },
+    "abort": {
+      "already_configured": "Stedet er allerede tilføjet.",
+      "cannot_connect": "Registret er utilgængeligt."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Asbest",
+        "bois": "Træ",
+        "cartons": "Pap",
+        "dangereux": "Farligt affald",
+        "deee": "Elektronik",
+        "encombrants": "Storskrald",
+        "gravats": "Murbrokker",
+        "huiles": "Olie",
+        "metaux": "Metal",
+        "meubles": "Møbler",
+        "piles": "Batterier",
+        "plastiques": "Plast",
+        "platre": "Gips",
+        "pneus": "Dæk",
+        "textiles": "Tekstiler",
+        "verre": "Glas",
+        "verts": "Haveaffald"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Åben",
+          "closed": "Lukket"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adresse"
+          },
+          "hours": {
+            "name": "Åbningstider"
+          },
+          "materials": {
+            "name": "Modtaget affald",
+            "state": {
+              "amiante": "Asbest",
+              "bois": "Træ",
+              "cartons": "Pap",
+              "dangereux": "Farligt affald",
+              "deee": "Elektronik",
+              "encombrants": "Storskrald",
+              "gravats": "Murbrokker",
+              "huiles": "Olie",
+              "metaux": "Metal",
+              "meubles": "Møbler",
+              "piles": "Batterier",
+              "plastiques": "Plast",
+              "platre": "Gips",
+              "pneus": "Dæk",
+              "textiles": "Tekstiler",
+              "verre": "Glas",
+              "verts": "Haveaffald"
+            }
+          },
+          "next_change": {
+            "name": "Næste ændring"
+          },
+          "phone": {
+            "name": "Telefon"
+          },
+          "professional_access": {
+            "name": "Adgang for erhverv",
+            "state": {
+              "true": "Ja",
+              "false": "Nej"
+            }
+          }
+        }
+      }
+    }
+  }
+}

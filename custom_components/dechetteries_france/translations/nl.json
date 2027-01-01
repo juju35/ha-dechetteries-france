@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Postcode of departement",
+          "material": "Aanvaard afval"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Locatie"
+        }
+      }
+    },
+    "error": {
+      "empty": "Geen resultaten.",
+      "invalid_area": "Voer een postcode of departementsnummer in."
+    },
+    "abort": {
+      "already_configured": "Deze locatie is al ingesteld.",
+      "cannot_connect": "Register niet beschikbaar."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Asbest",
+        "bois": "Hout",
+        "cartons": "Karton",
+        "dangereux": "Gevaarlijk afval",
+        "deee": "Elektrische apparaten",
+        "encombrants": "Grofvuil",
+        "gravats": "Puin",
+        "huiles": "Olie",
+        "metaux": "Metalen",
+        "meubles": "Meubels",
+        "piles": "Batterijen",
+        "plastiques": "Kunststof",
+        "platre": "Gips",
+        "pneus": "Banden",
+        "textiles": "Textiel",
+        "verre": "Glas",
+        "verts": "Tuinafval"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Open",
+          "closed": "Gesloten"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adres"
+          },
+          "hours": {
+            "name": "Openingstijden"
+          },
+          "materials": {
+            "name": "Aanvaard afval",
+            "state": {
+              "amiante": "Asbest",
+              "bois": "Hout",
+              "cartons": "Karton",
+              "dangereux": "Gevaarlijk afval",
+              "deee": "Elektrische apparaten",
+              "encombrants": "Grofvuil",
+              "gravats": "Puin",
+              "huiles": "Olie",
+              "metaux": "Metalen",
+              "meubles": "Meubels",
+              "piles": "Batterijen",
+              "plastiques": "Kunststof",
+              "platre": "Gips",
+              "pneus": "Banden",
+              "textiles": "Textiel",
+              "verre": "Glas",
+              "verts": "Tuinafval"
+            }
+          },
+          "next_change": {
+            "name": "Volgende wijziging"
+          },
+          "phone": {
+            "name": "Telefoon"
+          },
+          "professional_access": {
+            "name": "Toegankelijk voor bedrijven",
+            "state": {
+              "true": "Ja",
+              "false": "Nee"
+            }
+          }
+        }
+      }
+    }
+  }
+}

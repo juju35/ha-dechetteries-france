@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Postnummer eller departement",
+          "material": "Avfall som tas emot"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Plats"
+        }
+      }
+    },
+    "error": {
+      "empty": "Inga träffar.",
+      "invalid_area": "Ange ett postnummer eller ett departementsnummer."
+    },
+    "abort": {
+      "already_configured": "Platsen är redan tillagd.",
+      "cannot_connect": "Registret är inte tillgängligt."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Asbest",
+        "bois": "Trä",
+        "cartons": "Kartong",
+        "dangereux": "Farligt avfall",
+        "deee": "Elavfall",
+        "encombrants": "Grovavfall",
+        "gravats": "Byggrester",
+        "huiles": "Oljor",
+        "metaux": "Metall",
+        "meubles": "Möbler",
+        "piles": "Batterier",
+        "plastiques": "Plast",
+        "platre": "Gips",
+        "pneus": "Däck",
+        "textiles": "Textilier",
+        "verre": "Glas",
+        "verts": "Trädgårdsavfall"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Öppet",
+          "closed": "Stängt"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adress"
+          },
+          "hours": {
+            "name": "Öppettider"
+          },
+          "materials": {
+            "name": "Avfall som tas emot",
+            "state": {
+              "amiante": "Asbest",
+              "bois": "Trä",
+              "cartons": "Kartong",
+              "dangereux": "Farligt avfall",
+              "deee": "Elavfall",
+              "encombrants": "Grovavfall",
+              "gravats": "Byggrester",
+              "huiles": "Oljor",
+              "metaux": "Metall",
+              "meubles": "Möbler",
+              "piles": "Batterier",
+              "plastiques": "Plast",
+              "platre": "Gips",
+              "pneus": "Däck",
+              "textiles": "Textilier",
+              "verre": "Glas",
+              "verts": "Trädgårdsavfall"
+            }
+          },
+          "next_change": {
+            "name": "Nästa ändring"
+          },
+          "phone": {
+            "name": "Telefon"
+          },
+          "professional_access": {
+            "name": "Öppet för företag",
+            "state": {
+              "true": "Ja",
+              "false": "Nej"
+            }
+          }
+        }
+      }
+    }
+  }
+}

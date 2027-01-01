@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Индекс или департамент",
+          "material": "Принимаемые отходы"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Место"
+        }
+      }
+    },
+    "error": {
+      "empty": "Ничего не найдено.",
+      "invalid_area": "Введите почтовый индекс или номер департамента."
+    },
+    "abort": {
+      "already_configured": "Место уже добавлено.",
+      "cannot_connect": "Справочник недоступен."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Асбест",
+        "bois": "Древесина",
+        "cartons": "Картон",
+        "dangereux": "Опасные отходы",
+        "deee": "Электроприборы",
+        "encombrants": "Крупногабаритный мусор",
+        "gravats": "Строительный мусор",
+        "huiles": "Масла",
+        "metaux": "Металлы",
+        "meubles": "Мебель",
+        "piles": "Батарейки",
+        "plastiques": "Пластик",
+        "platre": "Гипс",
+        "pneus": "Шины",
+        "textiles": "Текстиль",
+        "verre": "Стекло",
+        "verts": "Садовые отходы"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Открыто",
+          "closed": "Закрыто"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Адрес"
+          },
+          "hours": {
+            "name": "Часы работы"
+          },
+          "materials": {
+            "name": "Принимаемые отходы",
+            "state": {
+              "amiante": "Асбест",
+              "bois": "Древесина",
+              "cartons": "Картон",
+              "dangereux": "Опасные отходы",
+              "deee": "Электроприборы",
+              "encombrants": "Крупногабаритный мусор",
+              "gravats": "Строительный мусор",
+              "huiles": "Масла",
+              "metaux": "Металлы",
+              "meubles": "Мебель",
+              "piles": "Батарейки",
+              "plastiques": "Пластик",
+              "platre": "Гипс",
+              "pneus": "Шины",
+              "textiles": "Текстиль",
+              "verre": "Стекло",
+              "verts": "Садовые отходы"
+            }
+          },
+          "next_change": {
+            "name": "Следующее изменение"
+          },
+          "phone": {
+            "name": "Телефон"
+          },
+          "professional_access": {
+            "name": "Доступ для организаций",
+            "state": {
+              "true": "Да",
+              "false": "Нет"
+            }
+          }
+        }
+      }
+    }
+  }
+}

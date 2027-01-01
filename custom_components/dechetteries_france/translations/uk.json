@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Recycling Centres France",
+        "data": {
+          "area": "Поштовий індекс або департамент",
+          "material": "Відходи, що приймаються"
+        }
+      },
+      "location": {
+        "title": "Recycling Centres France",
+        "data": {
+          "place": "Місце"
+        }
+      }
+    },
+    "error": {
+      "empty": "Нічого не знайдено.",
+      "invalid_area": "Введіть поштовий індекс або номер департаменту."
+    },
+    "abort": {
+      "already_configured": "Місце вже додано.",
+      "cannot_connect": "Довідник недоступний."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Азбест",
+        "bois": "Деревина",
+        "cartons": "Картон",
+        "dangereux": "Небезпечні відходи",
+        "deee": "Електроприлади",
+        "encombrants": "Великогабаритні відходи",
+        "gravats": "Будівельне сміття",
+        "huiles": "Оливи",
+        "metaux": "Метали",
+        "meubles": "Меблі",
+        "piles": "Батарейки",
+        "plastiques": "Пластик",
+        "platre": "Гіпс",
+        "pneus": "Шини",
+        "textiles": "Текстиль",
+        "verre": "Скло",
+        "verts": "Садові відходи"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "state": {
+          "open": "Відчинено",
+          "closed": "Зачинено"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Адреса"
+          },
+          "hours": {
+            "name": "Години роботи"
+          },
+          "materials": {
+            "name": "Відходи, що приймаються",
+            "state": {
+              "amiante": "Азбест",
+              "bois": "Деревина",
+              "cartons": "Картон",
+              "dangereux": "Небезпечні відходи",
+              "deee": "Електроприлади",
+              "encombrants": "Великогабаритні відходи",
+              "gravats": "Будівельне сміття",
+              "huiles": "Оливи",
+              "metaux": "Метали",
+              "meubles": "Меблі",
+              "piles": "Батарейки",
+              "plastiques": "Пластик",
+              "platre": "Гіпс",
+              "pneus": "Шини",
+              "textiles": "Текстиль",
+              "verre": "Скло",
+              "verts": "Садові відходи"
+            }
+          },
+          "next_change": {
+            "name": "Наступна зміна"
+          },
+          "phone": {
+            "name": "Телефон"
+          },
+          "professional_access": {
+            "name": "Доступ для фірм",
+            "state": {
+              "true": "Так",
+              "false": "Ні"
+            }
+          }
+        }
+      }
+    }
+  }
+}
