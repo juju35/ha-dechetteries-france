@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2027-01-01
+
+### Fixes
+- **Integration icon**: a skip with the recycling arrows and a clock badge, in the common style of the integrations.
+
 ## 1.0.1 - 2027-01-01
 
 ### Fixes
