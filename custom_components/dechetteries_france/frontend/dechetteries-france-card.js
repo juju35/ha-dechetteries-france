@@ -191,7 +191,7 @@ button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
   .banner .scene, .banner .scrim { display: none; }
   .grid { grid-template-columns: 1fr; }
 }
-.week { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 13px; margin: 0; }
+.week { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; font-size: 13px; margin: 6px 0 0; }
 .week dt { color: var(--muted); }
 .week dt::first-letter { text-transform: uppercase; }
 .week dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
