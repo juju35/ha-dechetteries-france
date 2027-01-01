@@ -122,6 +122,7 @@ entity: sensor.centre
 | `entity` | both | | The sensor of the centre |
 | `title` | both | name of the centre | Card title |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The barrier of the header goes up when the centre opens and down when it closes, once. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | The button that unfolds the full card |
 
@@ -138,6 +139,13 @@ entity: sensor.centre
 | Light | Dark |
 |---|---|
 | <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/mini.png" alt="Recycling Centre Mini" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/mini-dark.png" alt="Recycling Centre Mini, dark theme" width="380"> |
+
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/opening.gif" alt="the barrier goes up when the centre opens, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/opening-dark.gif" alt="the barrier goes up when the centre opens, dark" width="380"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/closing.gif" alt="the barrier goes down when the centre closes, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-dechetteries-france/main/screenshots/closing-dark.gif" alt="the barrier goes down when the centre closes, dark" width="380"> |
 
 ## How it works
 

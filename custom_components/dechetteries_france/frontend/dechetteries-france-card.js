@@ -1,5 +1,21 @@
 (() => {
-const DECHETTERIES_FRANCE_CARD_VERSION = '1.0.2';
+const DECHETTERIES_FRANCE_CARD_VERSION = '1.1.0';
+// `animations: false` stops everything that moves in one card: what the system's reduced motion setting does, for that card
+// alone. Its style sheet stays on the card's shadow root whatever the card draws in it.
+const PL_STILL = `
+  :host, *, *::before, *::after { animation: none !important; transition: none !important; }`;
+let plStillSheet = null;
+const plStill = (card) => {
+  const root = card.shadowRoot;
+  if (!root?.adoptedStyleSheets || !!card._plStill === root.adoptedStyleSheets.includes(plStillSheet)) return;
+  if (!plStillSheet) {
+    plStillSheet = new CSSStyleSheet();
+    plStillSheet.replaceSync(PL_STILL);
+  }
+  const others = root.adoptedStyleSheets.filter((sheet) => sheet !== plStillSheet);
+  root.adoptedStyleSheets = card._plStill ? [...others, plStillSheet] : others;
+};
+
 // ── Card picker: light previews ──────────────────────────────────────────────
 // Home Assistant's card picker builds a live preview of every card registered with `preview: true`, all at once and
 // with no lazy loading. A preview here is drawn only once it scrolls into view: the picker calls getStubConfig() right
@@ -24,6 +40,19 @@ function pickerDefine(tag, Card, options) {
         marks.shift();
         this._plHold = true;
       }
+    }
+
+    setConfig(config) {
+      this._plStill = config?.animations === false;
+      super.setConfig(config);
+      plStill(this);
+    }
+
+    // For a card that only makes its shadow root on its first drawing.
+    attachShadow(init) {
+      const root = super.attachShadow(init);
+      plStill(this);
+      return root;
     }
 
     set hass(hass) {
@@ -70,7 +99,7 @@ function pickerDefine(tag, Card, options) {
 
 const MAIN = "status";
 const PARIS = "Europe/Paris";
-const DEFAULTS = { illustration: true, illustration_theme: "auto", zoom: true };
+const DEFAULTS = { illustration: true, animations: true, illustration_theme: "auto", zoom: true };
 const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
 const EXPAND = "M10,21V19H6.41L10.91,14.5L9.5,13.09L5,17.59V14H3V21H10M14.5,10.91L19,6.41V10H21V3H14V5H17.59L13.09,9.5L14.5,10.91Z";
 const COLLAPSE = "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z";
@@ -78,28 +107,28 @@ const COLLAPSE = "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13
 const BADGE = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.82,15.42L19.32,19.75C18.83,20.61 17.92,21.06 17,21H15V23L12.5,18.5L15,14V16H17.82L15.6,12.15L19.93,9.65L21.73,12.77C22.25,13.54 22.32,14.57 21.82,15.42M9.21,3.06H14.21C15.19,3.06 16.04,3.63 16.45,4.45L17.45,6.19L19.18,5.19L16.54,9.6L11.39,9.69L13.12,8.69L11.71,6.24L9.5,10.09L5.16,7.59L6.96,4.47C7.37,3.64 8.22,3.06 9.21,3.06M5.05,19.76L2.55,15.43C2.06,14.58 2.13,13.56 2.64,12.79L3.64,11.06L1.91,10.06L7.05,10.14L9.7,14.56L7.97,13.56L6.56,16H11V21H7.4C6.47,21.07 5.55,20.61 5.05,19.76Z"/></svg>`;
 
 const STRINGS = {
-  en: {"ed_title": "Title", "ed_illustration": "Show illustration", "ed_illustration_theme": "Illustration theme", "ed_zoom": "Detail button", "theme_auto": "Automatic (follows the theme)", "theme_day": "Day", "theme_night": "Night", "zoom_in": "Show the full card", "zoom_out": "Back to the compact view", "ed_entity": "Entity", "until": "until {time}"},
-  fr: {"ed_title": "Titre", "ed_illustration": "Afficher l'illustration", "ed_illustration_theme": "Thème de l'illustration", "ed_zoom": "Bouton de détails", "theme_auto": "Automatique (suit le thème)", "theme_day": "Jour", "theme_night": "Nuit", "zoom_in": "Afficher la carte complète", "zoom_out": "Revenir à la vue compacte", "ed_entity": "Entité", "until": "jusqu'à {time}"},
-  de: {"ed_title": "Titel", "ed_illustration": "Illustration anzeigen", "ed_illustration_theme": "Illustrationsmotiv", "ed_zoom": "Detail-Schaltfläche", "theme_auto": "Automatisch (folgt dem Design)", "theme_day": "Tag", "theme_night": "Nacht", "zoom_in": "Vollständige Karte anzeigen", "zoom_out": "Zurück zur kompakten Ansicht", "ed_entity": "Entität", "until": "bis {time}"},
-  es: {"ed_title": "Título", "ed_illustration": "Mostrar ilustración", "ed_illustration_theme": "Tema de la ilustración", "ed_zoom": "Botón de detalle", "theme_auto": "Automático (sigue el tema)", "theme_day": "Día", "theme_night": "Noche", "zoom_in": "Mostrar la tarjeta completa", "zoom_out": "Volver a la vista compacta", "ed_entity": "Entidad", "until": "hasta {time}"},
-  it: {"ed_title": "Titolo", "ed_illustration": "Mostra illustrazione", "ed_illustration_theme": "Tema dell'illustrazione", "ed_zoom": "Pulsante dettagli", "theme_auto": "Automatico (segue il tema)", "theme_day": "Giorno", "theme_night": "Notte", "zoom_in": "Mostra la scheda completa", "zoom_out": "Torna alla vista compatta", "ed_entity": "Entità", "until": "fino a {time}"},
-  nl: {"ed_title": "Titel", "ed_illustration": "Illustratie tonen", "ed_illustration_theme": "Illustratiethema", "ed_zoom": "Detailknop", "theme_auto": "Automatisch (volgt het thema)", "theme_day": "Dag", "theme_night": "Nacht", "zoom_in": "Volledige kaart tonen", "zoom_out": "Terug naar compacte weergave", "ed_entity": "Entiteit", "until": "tot {time}"},
-  pt: {"ed_title": "Título", "ed_illustration": "Mostrar ilustração", "ed_illustration_theme": "Tema da ilustração", "ed_zoom": "Botão de detalhes", "theme_auto": "Automático (segue o tema)", "theme_day": "Dia", "theme_night": "Noite", "zoom_in": "Mostrar cartão completo", "zoom_out": "Voltar à vista compacta", "ed_entity": "Entidade", "until": "até {time}"},
-  pl: {"ed_title": "Tytuł", "ed_illustration": "Pokaż ilustrację", "ed_illustration_theme": "Motyw ilustracji", "ed_zoom": "Przycisk szczegółów", "theme_auto": "Automatyczny (zgodny z motywem)", "theme_day": "Dzień", "theme_night": "Noc", "zoom_in": "Pokaż pełną kartę", "zoom_out": "Wróć do widoku kompaktowego", "ed_entity": "Encja", "until": "do {time}"},
-  ro: {"ed_title": "Titlu", "ed_illustration": "Afișează ilustrația", "ed_illustration_theme": "Tema ilustrației", "ed_zoom": "Buton de detalii", "theme_auto": "Automat (urmează tema)", "theme_day": "Zi", "theme_night": "Noapte", "zoom_in": "Afișează cardul complet", "zoom_out": "Înapoi la vizualizarea compactă", "ed_entity": "Entitate", "until": "până {time}"},
-  da: {"ed_title": "Titel", "ed_illustration": "Vis illustration", "ed_illustration_theme": "Illustrationstema", "ed_zoom": "Detaljeknap", "theme_auto": "Automatisk (følger temaet)", "theme_day": "Dag", "theme_night": "Nat", "zoom_in": "Vis fuldt kort", "zoom_out": "Tilbage til kompakt visning", "ed_entity": "Entitet", "until": "indtil {time}"},
-  sv: {"ed_title": "Titel", "ed_illustration": "Visa illustration", "ed_illustration_theme": "Illustrationstema", "ed_zoom": "Detaljknapp", "theme_auto": "Automatisk (följer temat)", "theme_day": "Dag", "theme_night": "Natt", "zoom_in": "Visa fullständigt kort", "zoom_out": "Tillbaka till kompakt vy", "ed_entity": "Entitet", "until": "till {time}"},
-  bg: {"ed_title": "Заглавие", "ed_illustration": "Покажи илюстрация", "ed_illustration_theme": "Тема на илюстрацията", "ed_zoom": "Бутон за подробности", "theme_auto": "Автоматично (следва темата)", "theme_day": "Ден", "theme_night": "Нощ", "zoom_in": "Покажи пълната карта", "zoom_out": "Назад към компактния изглед", "ed_entity": "Обект", "until": "до {time}"},
-  ru: {"ed_title": "Заголовок", "ed_illustration": "Показать иллюстрацию", "ed_illustration_theme": "Тема иллюстрации", "ed_zoom": "Кнопка подробностей", "theme_auto": "Автоматически (следует теме)", "theme_day": "День", "theme_night": "Ночь", "zoom_in": "Показать полную карточку", "zoom_out": "Вернуться к компактному виду", "ed_entity": "Объект", "until": "до {time}"},
-  uk: {"ed_title": "Заголовок", "ed_illustration": "Показати ілюстрацію", "ed_illustration_theme": "Тема ілюстрації", "ed_zoom": "Кнопка деталей", "theme_auto": "Автоматично (за темою)", "theme_day": "День", "theme_night": "Ніч", "zoom_in": "Показати повну картку", "zoom_out": "Повернутися до компактного вигляду", "ed_entity": "Сутність", "until": "до {time}"},
-  hu: {"ed_title": "Cím", "ed_illustration": "Illusztráció megjelenítése", "ed_illustration_theme": "Illusztráció témája", "ed_zoom": "Részletek gomb", "theme_auto": "Automatikus (követi a témát)", "theme_day": "Nappal", "theme_night": "Éjszaka", "zoom_in": "Teljes kártya megjelenítése", "zoom_out": "Vissza a kompakt nézethez", "ed_entity": "Entitás", "until": "eddig: {time}"},
-  sk: {"ed_title": "Názov", "ed_illustration": "Zobraziť ilustráciu", "ed_illustration_theme": "Téma ilustrácie", "ed_zoom": "Tlačidlo podrobností", "theme_auto": "Automaticky (podľa témy)", "theme_day": "Deň", "theme_night": "Noc", "zoom_in": "Zobraziť celú kartu", "zoom_out": "Späť na kompaktné zobrazenie", "ed_entity": "Entita", "until": "do {time}"},
-  cs: {"ed_title": "Název", "ed_illustration": "Zobrazit ilustraci", "ed_illustration_theme": "Motiv ilustrace", "ed_zoom": "Tlačítko podrobností", "theme_auto": "Automaticky (podle motivu)", "theme_day": "Den", "theme_night": "Noc", "zoom_in": "Zobrazit celou kartu", "zoom_out": "Zpět na kompaktní zobrazení", "ed_entity": "Entita", "until": "do {time}"},
-  sl: {"ed_title": "Naslov", "ed_illustration": "Prikaži ilustracijo", "ed_illustration_theme": "Tema ilustracije", "ed_zoom": "Gumb za podrobnosti", "theme_auto": "Samodejno (sledi temi)", "theme_day": "Dan", "theme_night": "Noč", "zoom_in": "Prikaži celotno kartico", "zoom_out": "Nazaj na kompaktni pogled", "ed_entity": "Entiteta", "until": "do {time}"},
-  lv: {"ed_title": "Nosaukums", "ed_illustration": "Rādīt ilustrāciju", "ed_illustration_theme": "Ilustrācijas tēma", "ed_zoom": "Detalizācijas poga", "theme_auto": "Automātiski (seko tēmai)", "theme_day": "Diena", "theme_night": "Nakts", "zoom_in": "Rādīt pilnu kartīti", "zoom_out": "Atpakaļ uz kompakto skatu", "ed_entity": "Vienība", "until": "līdz {time}"},
-  el: {"ed_title": "Τίτλος", "ed_illustration": "Εμφάνιση εικονογράφησης", "ed_illustration_theme": "Θέμα εικονογράφησης", "ed_zoom": "Κουμπί λεπτομερειών", "theme_auto": "Αυτόματα (ακολουθεί το θέμα)", "theme_day": "Ημέρα", "theme_night": "Νύχτα", "zoom_in": "Εμφάνιση πλήρους κάρτας", "zoom_out": "Επιστροφή στη συμπαγή προβολή", "ed_entity": "Οντότητα", "until": "έως {time}"},
-  sr: {"ed_title": "Наслов", "ed_illustration": "Прикажи илустрацију", "ed_illustration_theme": "Тема илустрације", "ed_zoom": "Дугме за детаље", "theme_auto": "Аутоматски (прати тему)", "theme_day": "Дан", "theme_night": "Ноћ", "zoom_in": "Прикажи целу картицу", "zoom_out": "Назад на сажети приказ", "ed_entity": "Ентитет", "until": "до {time}"},
-  "sr-Latn": {"ed_title": "Naslov", "ed_illustration": "Prikaži ilustraciju", "ed_illustration_theme": "Tema ilustracije", "ed_zoom": "Dugme za detalje", "theme_auto": "Automatski (prati temu)", "theme_day": "Dan", "theme_night": "Noć", "zoom_in": "Prikaži celu karticu", "zoom_out": "Nazad na sažeti prikaz", "ed_entity": "Entitet", "until": "do {time}"},
+  en: {"ed_title": "Title", "ed_illustration": "Show illustration", "ed_animations": "Animations", "ed_illustration_theme": "Illustration theme", "ed_zoom": "Detail button", "theme_auto": "Automatic (follows the theme)", "theme_day": "Day", "theme_night": "Night", "zoom_in": "Show the full card", "zoom_out": "Back to the compact view", "ed_entity": "Entity", "until": "until {time}"},
+  fr: {"ed_title": "Titre", "ed_illustration": "Afficher l'illustration", "ed_animations": "Animations", "ed_illustration_theme": "Thème de l'illustration", "ed_zoom": "Bouton de détails", "theme_auto": "Automatique (suit le thème)", "theme_day": "Jour", "theme_night": "Nuit", "zoom_in": "Afficher la carte complète", "zoom_out": "Revenir à la vue compacte", "ed_entity": "Entité", "until": "jusqu'à {time}"},
+  de: {"ed_title": "Titel", "ed_illustration": "Illustration anzeigen", "ed_animations": "Animationen", "ed_illustration_theme": "Illustrationsmotiv", "ed_zoom": "Detail-Schaltfläche", "theme_auto": "Automatisch (folgt dem Design)", "theme_day": "Tag", "theme_night": "Nacht", "zoom_in": "Vollständige Karte anzeigen", "zoom_out": "Zurück zur kompakten Ansicht", "ed_entity": "Entität", "until": "bis {time}"},
+  es: {"ed_title": "Título", "ed_illustration": "Mostrar ilustración", "ed_animations": "Animaciones", "ed_illustration_theme": "Tema de la ilustración", "ed_zoom": "Botón de detalle", "theme_auto": "Automático (sigue el tema)", "theme_day": "Día", "theme_night": "Noche", "zoom_in": "Mostrar la tarjeta completa", "zoom_out": "Volver a la vista compacta", "ed_entity": "Entidad", "until": "hasta {time}"},
+  it: {"ed_title": "Titolo", "ed_illustration": "Mostra illustrazione", "ed_animations": "Animazioni", "ed_illustration_theme": "Tema dell'illustrazione", "ed_zoom": "Pulsante dettagli", "theme_auto": "Automatico (segue il tema)", "theme_day": "Giorno", "theme_night": "Notte", "zoom_in": "Mostra la scheda completa", "zoom_out": "Torna alla vista compatta", "ed_entity": "Entità", "until": "fino a {time}"},
+  nl: {"ed_title": "Titel", "ed_illustration": "Illustratie tonen", "ed_animations": "Animaties", "ed_illustration_theme": "Illustratiethema", "ed_zoom": "Detailknop", "theme_auto": "Automatisch (volgt het thema)", "theme_day": "Dag", "theme_night": "Nacht", "zoom_in": "Volledige kaart tonen", "zoom_out": "Terug naar compacte weergave", "ed_entity": "Entiteit", "until": "tot {time}"},
+  pt: {"ed_title": "Título", "ed_illustration": "Mostrar ilustração", "ed_animations": "Animações", "ed_illustration_theme": "Tema da ilustração", "ed_zoom": "Botão de detalhes", "theme_auto": "Automático (segue o tema)", "theme_day": "Dia", "theme_night": "Noite", "zoom_in": "Mostrar cartão completo", "zoom_out": "Voltar à vista compacta", "ed_entity": "Entidade", "until": "até {time}"},
+  pl: {"ed_title": "Tytuł", "ed_illustration": "Pokaż ilustrację", "ed_animations": "Animacje", "ed_illustration_theme": "Motyw ilustracji", "ed_zoom": "Przycisk szczegółów", "theme_auto": "Automatyczny (zgodny z motywem)", "theme_day": "Dzień", "theme_night": "Noc", "zoom_in": "Pokaż pełną kartę", "zoom_out": "Wróć do widoku kompaktowego", "ed_entity": "Encja", "until": "do {time}"},
+  ro: {"ed_title": "Titlu", "ed_illustration": "Afișează ilustrația", "ed_animations": "Animații", "ed_illustration_theme": "Tema ilustrației", "ed_zoom": "Buton de detalii", "theme_auto": "Automat (urmează tema)", "theme_day": "Zi", "theme_night": "Noapte", "zoom_in": "Afișează cardul complet", "zoom_out": "Înapoi la vizualizarea compactă", "ed_entity": "Entitate", "until": "până {time}"},
+  da: {"ed_title": "Titel", "ed_illustration": "Vis illustration", "ed_animations": "Animationer", "ed_illustration_theme": "Illustrationstema", "ed_zoom": "Detaljeknap", "theme_auto": "Automatisk (følger temaet)", "theme_day": "Dag", "theme_night": "Nat", "zoom_in": "Vis fuldt kort", "zoom_out": "Tilbage til kompakt visning", "ed_entity": "Entitet", "until": "indtil {time}"},
+  sv: {"ed_title": "Titel", "ed_illustration": "Visa illustration", "ed_animations": "Animationer", "ed_illustration_theme": "Illustrationstema", "ed_zoom": "Detaljknapp", "theme_auto": "Automatisk (följer temat)", "theme_day": "Dag", "theme_night": "Natt", "zoom_in": "Visa fullständigt kort", "zoom_out": "Tillbaka till kompakt vy", "ed_entity": "Entitet", "until": "till {time}"},
+  bg: {"ed_title": "Заглавие", "ed_illustration": "Покажи илюстрация", "ed_animations": "Анимации", "ed_illustration_theme": "Тема на илюстрацията", "ed_zoom": "Бутон за подробности", "theme_auto": "Автоматично (следва темата)", "theme_day": "Ден", "theme_night": "Нощ", "zoom_in": "Покажи пълната карта", "zoom_out": "Назад към компактния изглед", "ed_entity": "Обект", "until": "до {time}"},
+  ru: {"ed_title": "Заголовок", "ed_illustration": "Показать иллюстрацию", "ed_animations": "Анимации", "ed_illustration_theme": "Тема иллюстрации", "ed_zoom": "Кнопка подробностей", "theme_auto": "Автоматически (следует теме)", "theme_day": "День", "theme_night": "Ночь", "zoom_in": "Показать полную карточку", "zoom_out": "Вернуться к компактному виду", "ed_entity": "Объект", "until": "до {time}"},
+  uk: {"ed_title": "Заголовок", "ed_illustration": "Показати ілюстрацію", "ed_animations": "Анімації", "ed_illustration_theme": "Тема ілюстрації", "ed_zoom": "Кнопка деталей", "theme_auto": "Автоматично (за темою)", "theme_day": "День", "theme_night": "Ніч", "zoom_in": "Показати повну картку", "zoom_out": "Повернутися до компактного вигляду", "ed_entity": "Сутність", "until": "до {time}"},
+  hu: {"ed_title": "Cím", "ed_illustration": "Illusztráció megjelenítése", "ed_animations": "Animációk", "ed_illustration_theme": "Illusztráció témája", "ed_zoom": "Részletek gomb", "theme_auto": "Automatikus (követi a témát)", "theme_day": "Nappal", "theme_night": "Éjszaka", "zoom_in": "Teljes kártya megjelenítése", "zoom_out": "Vissza a kompakt nézethez", "ed_entity": "Entitás", "until": "eddig: {time}"},
+  sk: {"ed_title": "Názov", "ed_illustration": "Zobraziť ilustráciu", "ed_animations": "Animácie", "ed_illustration_theme": "Téma ilustrácie", "ed_zoom": "Tlačidlo podrobností", "theme_auto": "Automaticky (podľa témy)", "theme_day": "Deň", "theme_night": "Noc", "zoom_in": "Zobraziť celú kartu", "zoom_out": "Späť na kompaktné zobrazenie", "ed_entity": "Entita", "until": "do {time}"},
+  cs: {"ed_title": "Název", "ed_illustration": "Zobrazit ilustraci", "ed_animations": "Animace", "ed_illustration_theme": "Motiv ilustrace", "ed_zoom": "Tlačítko podrobností", "theme_auto": "Automaticky (podle motivu)", "theme_day": "Den", "theme_night": "Noc", "zoom_in": "Zobrazit celou kartu", "zoom_out": "Zpět na kompaktní zobrazení", "ed_entity": "Entita", "until": "do {time}"},
+  sl: {"ed_title": "Naslov", "ed_illustration": "Prikaži ilustracijo", "ed_animations": "Animacije", "ed_illustration_theme": "Tema ilustracije", "ed_zoom": "Gumb za podrobnosti", "theme_auto": "Samodejno (sledi temi)", "theme_day": "Dan", "theme_night": "Noč", "zoom_in": "Prikaži celotno kartico", "zoom_out": "Nazaj na kompaktni pogled", "ed_entity": "Entiteta", "until": "do {time}"},
+  lv: {"ed_title": "Nosaukums", "ed_illustration": "Rādīt ilustrāciju", "ed_animations": "Animācijas", "ed_illustration_theme": "Ilustrācijas tēma", "ed_zoom": "Detalizācijas poga", "theme_auto": "Automātiski (seko tēmai)", "theme_day": "Diena", "theme_night": "Nakts", "zoom_in": "Rādīt pilnu kartīti", "zoom_out": "Atpakaļ uz kompakto skatu", "ed_entity": "Vienība", "until": "līdz {time}"},
+  el: {"ed_title": "Τίτλος", "ed_illustration": "Εμφάνιση εικονογράφησης", "ed_animations": "Κινούμενα σχέδια", "ed_illustration_theme": "Θέμα εικονογράφησης", "ed_zoom": "Κουμπί λεπτομερειών", "theme_auto": "Αυτόματα (ακολουθεί το θέμα)", "theme_day": "Ημέρα", "theme_night": "Νύχτα", "zoom_in": "Εμφάνιση πλήρους κάρτας", "zoom_out": "Επιστροφή στη συμπαγή προβολή", "ed_entity": "Οντότητα", "until": "έως {time}"},
+  sr: {"ed_title": "Наслов", "ed_illustration": "Прикажи илустрацију", "ed_animations": "Анимације", "ed_illustration_theme": "Тема илустрације", "ed_zoom": "Дугме за детаље", "theme_auto": "Аутоматски (прати тему)", "theme_day": "Дан", "theme_night": "Ноћ", "zoom_in": "Прикажи целу картицу", "zoom_out": "Назад на сажети приказ", "ed_entity": "Ентитет", "until": "до {time}"},
+  "sr-Latn": {"ed_title": "Naslov", "ed_illustration": "Prikaži ilustraciju", "ed_animations": "Animacije", "ed_illustration_theme": "Tema ilustracije", "ed_zoom": "Dugme za detalje", "theme_auto": "Automatski (prati temu)", "theme_day": "Dan", "theme_night": "Noć", "zoom_in": "Prikaži celu karticu", "zoom_out": "Nazad na sažeti prikaz", "ed_entity": "Entitet", "until": "do {time}"},
 };
 
 const CSS = `
@@ -190,6 +219,16 @@ button {
   border-radius: 10px; padding: 5px 10px; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
 }
 button:hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+/* The barrier moves once, when the centre opens or closes. */
+@media (prefers-reduced-motion: no-preference) {
+  .moving .up { animation: df-up 1.8s ease-in-out; }
+  .moving .down { animation: df-down 1.8s ease-in-out; }
+  .moving .lamp { animation: df-lamp .45s linear 5; }
+}
+@keyframes df-up { 0%, 10% { transform: rotate(-104deg); } 85% { transform: rotate(5deg); } 100% { transform: none; } }
+@keyframes df-down { 0%, 10% { transform: rotate(104deg); } 85% { transform: rotate(-4deg); } 100% { transform: none; } }
+@keyframes df-lamp { 50% { opacity: .15; } }
 
 @container dfcard (max-width: 340px) {
   .head { max-width: 100%; }
@@ -290,7 +329,7 @@ function drawGate({ open, label, hour }) {
   srand(511);
   const igloo = (x, c, d, hi, m) => place(x, 82, shadow(0, 0, 16, 0.3) + shape("M-15 0Q-17-24-8-31Q0-36 8-31Q17-24 15 0Z", c) + shape("M6-32.4Q17-25 15 0H7Q11-20 6-32.4Z", d) + shape("M-11-5Q-12-22-6-28.6L-3.6-29Q-9-20-8-5Z", hi, 'opacity=".7"') + disc(0, -23, 4.4, "#22303a") + disc(0, -23, 4.4, "none", `stroke="${hi}" stroke-width="1"`) + rect(-6, -15, 12, 9, "#ffffff", 1) + m + line("M-2-33.6q2-4 4 0", "#5a6771", 1.4));
   const lodge = (open) => place(392, 82, shadow(0, 0, 36, 0.3) + rect(-32, -46, 64, 46, "#f1e6d2") + times(8, (i) => line(`M-32 ${-40 + i * 5.6}H32`, "#ddcfb4", 0.5)) + shape("M-38-46L-30-56H32L40-46Z", "#3f7f6b") + shape("M-38-46H40V-43.4H-38Z", "#2c5f50") + rect(-26, -37, 28, 18, "#5a6771", 1) + rect(-24.6, -35.6, 25.2, 15.2, "#bfe3f2") + (open ? disc(-12, -27.4, 3.4, "#e8b48c") + shape("M-19-20.4Q-18-25-12-25T-5-20.4Z", "#e0862a") + shape("M-15.6-28.6Q-12-33-8.4-28.6Z", "#4b3a2c") : rect(-24.6, -35.6, 25.2, 15.2, "#aab5bd") + times(5, (i) => rect(-24.6, -33 + i * 2.8, 25.2, 0.7, "#7f8b94"))) + rect(-28, -19, 32, 2.4, "#c9a873") + rect(9, -33, 17, 33, "#3f7f6b", 0.6) + rect(11, -30, 13, 12, "#bfe3f2", 0.6) + disc(12.4, -14, 1, "#f2b632") + times(3, (i) => rect(-24 + i * 9, -15.6, 7, 4, ["#e78ab0", "#f2b632", "#e78ab0"][i], 1)) + rect(-25, -12, 26, 4, "#a8713f", 0.6));
-  const arm = (open) => place(350, 82, rect(-5, -26, 10, 26, "#f2f4f5", 1.4) + rect(-5, -26, 10, 2.6, "#39424b", 1) + place(0, -21, rect(-3, -2.4, 40, 4.8, "#ffffff", 1.6) + times(3, (i) => rect(7 + i * 11, -2.4, 5.5, 4.8, "#d23b2e")) + rect(-10, -3, 8, 6, "#39424b", 1), 1, open ? -76 : 180) + disc(0, -21, 2.6, "#39424b"));
+  const arm = (open) => place(350, 82, rect(-5, -26, 10, 26, "#f2f4f5", 1.4) + rect(-5, -26, 10, 2.6, "#39424b", 1) + place(0, -21, `<g class="${open ? "up" : "down"}">` + rect(-3, -2.4, 40, 4.8, "#ffffff", 1.6) + times(3, (i) => rect(7 + i * 11, -2.4, 5.5, 4.8, "#d23b2e")) + rect(-10, -3, 8, 6, "#39424b", 1) + "</g>", 1, open ? -76 : 180) + disc(0, -21, 2.6, "#39424b"));
   // A text that would not be readable on the sign is left out.
   const fit = (y, most, fill, value) => {
     const size = Math.min(most, 62 / Math.max(1, value.length));
@@ -307,7 +346,7 @@ function drawGate({ open, label, hour }) {
       igloo(478, "#e0a72e", "#b57f17", "#fbe3a0", rect(-3, -13, 6, 5, "#e0a72e") + line("M-3-10.5h6", "#ffffff", 0.7)) +
       igloo(508, "#3a7ab0", "#285a85", "#9cc6e6", rect(-3, -13.4, 6, 6, "#3a7ab0") + line("M-1.6-11.6h3.2M-1.6-9.6h3.2", "#ffffff", 0.7)) + "</g>",
     ground: paving("#9aa1a6", "#737b81"),
-    light: (night) => `<g class="near">${disc(350, 52.6, 2.6, lamp) + (night ? disc(401, 42, 2, "#ffe7a8") + shape("M401 42L388 82H420Z", "#ffe7a8", 'opacity=".16"') : "")}</g><g class="wide">${fit(52.6, 7, open ? "#9be8b6" : open === false ? "#ff9a8c" : "#cfd8dd", label) + fit(60, 5.6, "#eaf5ef", hour && `→ ${hour}`)}</g>`,
+    light: (night) => `<g class="near">${disc(350, 52.6, 2.6, lamp, 'class="lamp"') + (night ? disc(401, 42, 2, "#ffe7a8") + shape("M401 42L388 82H420Z", "#ffe7a8", 'opacity=".16"') : "")}</g><g class="wide">${fit(52.6, 7, open ? "#9be8b6" : open === false ? "#ff9a8c" : "#cfd8dd", label) + fit(60, 5.6, "#eaf5ef", hour && `→ ${hour}`)}</g>`,
     moon: [262, 13],
   };
 }
@@ -362,6 +401,7 @@ class Editor extends HTMLElement {
       { name: "entity", required: true, selector: { entity: { filter: { integration: "dechetteries_france", domain: "sensor" } } } },
       { name: "title", selector: { text: {} } },
       { name: "illustration", selector: { boolean: {} } },
+      { name: "animations", selector: { boolean: {} } },
       { name: "illustration_theme", selector: { select: { options: ["auto", "day", "night"].map((value) => ({ value, label: t[`theme_${value}`] })) } } },
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),
     ];
@@ -406,6 +446,7 @@ class CardBase extends HTMLElement {
   }
 
   setConfig(config) {
+    if (config?.entity !== this._config?.entity) this._wasOpen = null;
     this._config = { ...DEFAULTS, ...config };
     if (this._config.zoom === false) this.open = false;
     this._sig = null;
@@ -469,6 +510,18 @@ class CardBase extends HTMLElement {
       head: `<div class="head"><div class="badge">${BADGE}</div><div class="titles"><div class="name">${esc(title)}</div><div class="trow"><span class="pill"><span class="dot"></span>${esc(pill)}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ""}</div></div></div>${zoom}`,
       body: this.mini && !this.open ? "" : `<div class="body">${body()}</div>`,
     });
+    // Not known, for the time of a restart: the last state known stays the one to compare with.
+    if (scene.open == null) return;
+    if (this._wasOpen != null && this._wasOpen !== scene.open) this._play("moving");
+    this._wasOpen = scene.open;
+  }
+
+  // Plays an animation once: its class goes away with it, so that nothing replays it when the card is drawn again.
+  _play(name) {
+    const scene = this.shadowRoot.querySelector(".scene");
+    if (!scene?.getAnimations) return;
+    scene.classList.add(name);
+    Promise.allSettled(scene.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => scene.classList.remove(name));
   }
 
   _fill(parts) {

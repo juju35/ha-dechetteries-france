@@ -126,3 +126,24 @@ test("without a schedule or an entity, nothing is made up", () => {
     assert.doesNotMatch(el.parts().head.html + el.parts().body.html, /undefined|null|NaN/);
   }
 });
+
+test("the barrier moves once, when the centre opens or closes", () => {
+  const { registry } = load();
+  const Card = registry.get("dechetteries-france-card");
+  const card = new Card();
+  const played = [];
+  card._play = (name) => played.push(name);
+  const show = (state, entity = "sensor.a") => {
+    card.hass = hass({ [entity]: { state, attributes: {} } });
+    return played.splice(0).length;
+  };
+  card.setConfig({ entity: "sensor.a" });
+  assert.equal(show("closed"), 0, "the first state");
+  assert.equal(show("closed"), 0);
+  assert.equal(show("open"), 1);
+  assert.equal(show("unavailable"), 0);
+  assert.equal(show("open"), 0, "back after a restart");
+  assert.equal(show("closed"), 1);
+  card.setConfig({ entity: "sensor.b" });
+  assert.equal(show("open", "sensor.b"), 0, "another centre");
+});

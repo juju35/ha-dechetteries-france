@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2027-01-01
+
+### Features
+- **The header moves**: the barrier of the header goes up when the centre opens and down when it closes, once.
+- **`animations: false`**: stops everything that moves in one card, and keeps its states and its buttons. In YAML and in the visual editor, for the full card and the mini card. The reduced motion setting of the system stops it everywhere.
+
 ## 1.0.2 - 2027-01-01
 
 ### Fixes
