@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Poštna številka ali departma",
-          "material": "Vrsta odpadkov (bois, gravats, verre…)",
-          "open_now": "Odprto"
+          "material": "Sprejeti odpadki"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Lokacija je že dodana."
-    },
     "error": {
       "empty": "Ni zadetkov.",
+      "invalid_area": "Vnesite poštno številko ali številko departmaja."
+    },
+    "abort": {
+      "already_configured": "Lokacija je že dodana.",
       "cannot_connect": "Imenik ni na voljo."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Azbest",
+        "bois": "Les",
+        "cartons": "Karton",
+        "dangereux": "Nevarni odpadki",
+        "deee": "Električne naprave",
+        "encombrants": "Kosovni odpadki",
+        "gravats": "Gradbeni odpadki",
+        "huiles": "Olja",
+        "metaux": "Kovine",
+        "meubles": "Pohištvo",
+        "piles": "Baterije",
+        "plastiques": "Plastika",
+        "platre": "Mavec",
+        "pneus": "Pnevmatike",
+        "textiles": "Tekstil",
+        "verre": "Steklo",
+        "verts": "Zeleni odrez"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Odprto",
           "closed": "Zaprto"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Naslov"
+          },
+          "hours": {
+            "name": "Odpiralni čas"
+          },
+          "materials": {
+            "name": "Sprejeti odpadki",
+            "state": {
+              "amiante": "Azbest",
+              "bois": "Les",
+              "cartons": "Karton",
+              "dangereux": "Nevarni odpadki",
+              "deee": "Električne naprave",
+              "encombrants": "Kosovni odpadki",
+              "gravats": "Gradbeni odpadki",
+              "huiles": "Olja",
+              "metaux": "Kovine",
+              "meubles": "Pohištvo",
+              "piles": "Baterije",
+              "plastiques": "Plastika",
+              "platre": "Mavec",
+              "pneus": "Pnevmatike",
+              "textiles": "Tekstil",
+              "verre": "Steklo",
+              "verts": "Zeleni odrez"
+            }
+          },
+          "next_change": {
+            "name": "Naslednja sprememba"
+          },
+          "phone": {
+            "name": "Telefon"
+          },
+          "professional_access": {
+            "name": "Za podjetja",
+            "state": {
+              "true": "Da",
+              "false": "Ne"
+            }
+          }
         }
       }
     }

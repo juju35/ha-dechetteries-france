@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Postal code or department",
-          "material": "Material code (e.g. bois, gravats, verre)",
-          "open_now": "Open"
+          "material": "Accepted waste"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "This location is already configured."
-    },
     "error": {
       "empty": "No matching location.",
+      "invalid_area": "Enter a postal code or a department number."
+    },
+    "abort": {
+      "already_configured": "This location is already configured.",
       "cannot_connect": "Directory unavailable."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Asbestos",
+        "bois": "Wood",
+        "cartons": "Cardboard",
+        "dangereux": "Hazardous waste",
+        "deee": "Electrical appliances",
+        "encombrants": "Bulky waste",
+        "gravats": "Rubble",
+        "huiles": "Oils",
+        "metaux": "Metals",
+        "meubles": "Furniture",
+        "piles": "Batteries",
+        "plastiques": "Plastics",
+        "platre": "Plaster",
+        "pneus": "Tyres",
+        "textiles": "Textiles",
+        "verre": "Glass",
+        "verts": "Garden waste"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Open",
           "closed": "Closed"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Address"
+          },
+          "hours": {
+            "name": "Opening hours"
+          },
+          "materials": {
+            "name": "Accepted waste",
+            "state": {
+              "amiante": "Asbestos",
+              "bois": "Wood",
+              "cartons": "Cardboard",
+              "dangereux": "Hazardous waste",
+              "deee": "Electrical appliances",
+              "encombrants": "Bulky waste",
+              "gravats": "Rubble",
+              "huiles": "Oils",
+              "metaux": "Metals",
+              "meubles": "Furniture",
+              "piles": "Batteries",
+              "plastiques": "Plastics",
+              "platre": "Plaster",
+              "pneus": "Tyres",
+              "textiles": "Textiles",
+              "verre": "Glass",
+              "verts": "Garden waste"
+            }
+          },
+          "next_change": {
+            "name": "Next change"
+          },
+          "phone": {
+            "name": "Phone"
+          },
+          "professional_access": {
+            "name": "Open to professionals",
+            "state": {
+              "true": "Yes",
+              "false": "No"
+            }
+          }
         }
       }
     }

@@ -14,9 +14,16 @@
 
 <p align="center"><a href="https://buymeacoffee.com/julienstep9">Buy me a coffee</a> · <a href="https://github.com/juju35/ha-dechetteries-france">Star on GitHub</a></p>
 
-Search by French postal code or department. Optionally require a material and filter by scheduled opening now. Select one location per entry. The sensor checks the listed schedule every 15 minutes. Its attributes include materials, the listed professional access flag, phone and the operator website when supplied. Confirm local admission rules and temporary closures directly with the operator. Missing or unsupported schedules give an unknown status. Opening calculations currently cover metropolitan France only.
+Is the recycling centre open, until when, and does it take what you want to drop off?
 
-The integration downloads a shared [national directory](https://dechetterie-horaires.fr/donnees/) at most once per day on successful updates. Search criteria stay local. Opening times are evaluated in Europe/Paris with French holidays where the schedule specifies them.
+- **Open or closed now**, checked every minute against the listed schedule, French holidays included, with the time of the next change
+- **The times of the next seven days**, in clear
+- **Accepted waste**, address, phone, website and access for professionals, when they are listed
+- **Search by postal code or department**, and by waste to drop off
+- **One download a day** for all your centres, from the [national directory](https://dechetterie-horaires.fr/donnees/); the last copy is kept when the site does not answer
+- **Full and mini cards**, 22 languages, diagnostics without the place
+
+The schedule is the listed one: exceptional closures and local admission rules are to be checked with the operator. Without a readable schedule, the state is unknown. Overseas, the schedule is not evaluated.
 
 Data © contributeurs OpenStreetMap ; ADEME – SINOE® ; ADEME – Que faire de mes objets et déchets. [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The data is fetched at runtime and is not included in the repository.
 
@@ -35,18 +42,34 @@ Copy the integration folder under `custom_components` and restart.
 
 ## Configuration
 
-In Settings → Devices & services add **Recycling Centres France** and select a location. Repeat for another location.
+In **Settings → Devices & services**, add **Recycling Centres France**, enter a postal code or a department, and the waste to drop off if you wish, then choose the centre. Repeat for another one.
+
+| Attribute of the sensor | Content |
+|---|---|
+| `next_change` | When it opens or closes next |
+| `week` | The times of today and the six days after |
+| `hours` | The schedule as listed |
+| `materials` | The accepted waste |
+| `address`, `phone`, `website`, `professional_access` | When they are listed |
 
 ## Dashboard
 
-The integration registers the dashboard module automatically. Select the sensor in the visual editor. Override the title or disable the illustration if needed.
+The card is added to the dashboards by itself. Choose the sensor in the visual editor.
 
 ```yaml
 type: custom:dechetteries-france-card
 entity: sensor.centre
 ```
 
-For the compact view use `custom:dechetteries-france-mini-card`. Press + to show details. Mock data below illustrates the layout only.
+`custom:dechetteries-france-mini-card` shows the header alone: a button unfolds the full card, a click elsewhere folds it back.
+
+| Option | Card | Default | Description |
+|---|---|---|---|
+| `entity` | both | | The sensor of the centre |
+| `title` | both | name of the centre | Card title |
+| `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
+| `zoom` | mini | `true` | The button that unfolds the full card |
 
 | Light | Dark |
 | --- | --- |

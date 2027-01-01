@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "PSČ alebo departement",
-          "material": "Druh odpadu (bois, gravats, verre…)",
-          "open_now": "Otvorené"
+          "material": "Prijímaný odpad"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Miesto už je pridané."
-    },
     "error": {
       "empty": "Žiadne výsledky.",
+      "invalid_area": "Zadajte PSČ alebo číslo departementu."
+    },
+    "abort": {
+      "already_configured": "Miesto už je pridané.",
       "cannot_connect": "Adresár nie je dostupný."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Azbest",
+        "bois": "Drevo",
+        "cartons": "Kartón",
+        "dangereux": "Nebezpečný odpad",
+        "deee": "Elektroodpad",
+        "encombrants": "Objemný odpad",
+        "gravats": "Stavebná suť",
+        "huiles": "Oleje",
+        "metaux": "Kovy",
+        "meubles": "Nábytok",
+        "piles": "Batérie",
+        "plastiques": "Plasty",
+        "platre": "Sadra",
+        "pneus": "Pneumatiky",
+        "textiles": "Textil",
+        "verre": "Sklo",
+        "verts": "Zelený odpad"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Otvorené",
           "closed": "Zatvorené"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adresa"
+          },
+          "hours": {
+            "name": "Otváracie hodiny"
+          },
+          "materials": {
+            "name": "Prijímaný odpad",
+            "state": {
+              "amiante": "Azbest",
+              "bois": "Drevo",
+              "cartons": "Kartón",
+              "dangereux": "Nebezpečný odpad",
+              "deee": "Elektroodpad",
+              "encombrants": "Objemný odpad",
+              "gravats": "Stavebná suť",
+              "huiles": "Oleje",
+              "metaux": "Kovy",
+              "meubles": "Nábytok",
+              "piles": "Batérie",
+              "plastiques": "Plasty",
+              "platre": "Sadra",
+              "pneus": "Pneumatiky",
+              "textiles": "Textil",
+              "verre": "Sklo",
+              "verts": "Zelený odpad"
+            }
+          },
+          "next_change": {
+            "name": "Ďalšia zmena"
+          },
+          "phone": {
+            "name": "Telefón"
+          },
+          "professional_access": {
+            "name": "Pre firmy",
+            "state": {
+              "true": "Áno",
+              "false": "Nie"
+            }
+          }
         }
       }
     }

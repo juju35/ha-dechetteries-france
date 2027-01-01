@@ -1,29 +1,56 @@
-"""Read-only public information."""
+"""The opening of a recycling centre."""
 
-from datetime import timedelta
+from __future__ import annotations
+
+from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
+from homeassistant.const import MATCH_ALL
+from homeassistant.core import HomeAssistant
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
-from .data import OPTIONS, read
+from .const import ATTRIBUTION, CONF_PLACE, DOMAIN
+from .coordinator import PlaceConfigEntry, PlaceCoordinator
+from .data import OPTIONS, SOURCE
 
-SCAN_INTERVAL = timedelta(minutes=15)
-
-
-async def async_setup_entry(hass, entry, async_add_entities):
-    async_add_entities([LocalStatus(entry.data["place"], entry.title)], True)
+PARALLEL_UPDATES = 0
 
 
-class LocalStatus(SensorEntity):
+async def async_setup_entry(
+    hass: HomeAssistant, entry: PlaceConfigEntry, async_add_entities: AddEntitiesCallback
+) -> None:
+    async_add_entities([PlaceSensor(entry.runtime_data)])
+
+
+class PlaceSensor(CoordinatorEntity[PlaceCoordinator], SensorEntity):
+    """Open or closed, from the listed schedule."""
+
+    _attr_attribution = ATTRIBUTION
     _attr_device_class = SensorDeviceClass.ENUM
+    _attr_has_entity_name = True
+    _attr_name = None
     _attr_options = OPTIONS
     _attr_translation_key = "status"
-    _attr_icon = "mdi:recycle"
+    _unrecorded_attributes = frozenset({MATCH_ALL})
 
-    def __init__(self, code, title):
-        self.code = code
-        self._attr_unique_id = f"{DOMAIN}_{code}"
-        self._attr_name = title
+    def __init__(self, coordinator: PlaceCoordinator) -> None:
+        super().__init__(coordinator)
+        entry = coordinator.config_entry
+        key = f"{DOMAIN}_{entry.data[CONF_PLACE]}"
+        self._attr_unique_id = key
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, key)},
+            name=entry.title,
+            entry_type=DeviceEntryType.SERVICE,
+            configuration_url=SOURCE,
+        )
 
-    async def async_update(self):
-        self._attr_native_value, self._attr_extra_state_attributes = await read(self.hass, self.code)
+    @property
+    def native_value(self) -> str | None:
+        return self.coordinator.data["status"]
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {"source": SOURCE} | {key: value for key, value in self.coordinator.data.items() if key != "status"}

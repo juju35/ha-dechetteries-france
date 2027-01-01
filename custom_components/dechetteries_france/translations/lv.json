@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Pasta indekss vai departaments",
-          "material": "Atkritumu veids (bois, gravats, verre…)",
-          "open_now": "Atvērts"
+          "material": "Pieņemtie atkritumi"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Vieta jau ir pievienota."
-    },
     "error": {
       "empty": "Nav rezultātu.",
+      "invalid_area": "Ievadiet pasta indeksu vai departamenta numuru."
+    },
+    "abort": {
+      "already_configured": "Vieta jau ir pievienota.",
       "cannot_connect": "Katalogs nav pieejams."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Azbests",
+        "bois": "Koksne",
+        "cartons": "Kartons",
+        "dangereux": "Bīstamie atkritumi",
+        "deee": "Elektroierīces",
+        "encombrants": "Lielgabarīta atkritumi",
+        "gravats": "Būvgruži",
+        "huiles": "Eļļas",
+        "metaux": "Metāli",
+        "meubles": "Mēbeles",
+        "piles": "Baterijas",
+        "plastiques": "Plastmasa",
+        "platre": "Ģipsis",
+        "pneus": "Riepas",
+        "textiles": "Tekstils",
+        "verre": "Stikls",
+        "verts": "Zaļie atkritumi"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Atvērts",
           "closed": "Slēgts"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adrese"
+          },
+          "hours": {
+            "name": "Darba laiks"
+          },
+          "materials": {
+            "name": "Pieņemtie atkritumi",
+            "state": {
+              "amiante": "Azbests",
+              "bois": "Koksne",
+              "cartons": "Kartons",
+              "dangereux": "Bīstamie atkritumi",
+              "deee": "Elektroierīces",
+              "encombrants": "Lielgabarīta atkritumi",
+              "gravats": "Būvgruži",
+              "huiles": "Eļļas",
+              "metaux": "Metāli",
+              "meubles": "Mēbeles",
+              "piles": "Baterijas",
+              "plastiques": "Plastmasa",
+              "platre": "Ģipsis",
+              "pneus": "Riepas",
+              "textiles": "Tekstils",
+              "verre": "Stikls",
+              "verts": "Zaļie atkritumi"
+            }
+          },
+          "next_change": {
+            "name": "Nākamā maiņa"
+          },
+          "phone": {
+            "name": "Tālrunis"
+          },
+          "professional_access": {
+            "name": "Uzņēmumiem",
+            "state": {
+              "true": "Jā",
+              "false": "Nē"
+            }
+          }
         }
       }
     }

@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Поштански број или департман",
-          "material": "Врста отпада (bois, gravats, verre…)",
-          "open_now": "Отворено"
+          "material": "Прихваћени отпад"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Место је већ додато."
-    },
     "error": {
       "empty": "Нема резултата.",
+      "invalid_area": "Унесите поштански број или број департмана."
+    },
+    "abort": {
+      "already_configured": "Место је већ додато.",
       "cannot_connect": "Именик није доступан."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Азбест",
+        "bois": "Дрво",
+        "cartons": "Картон",
+        "dangereux": "Опасан отпад",
+        "deee": "Електрични уређаји",
+        "encombrants": "Кабасти отпад",
+        "gravats": "Грађевински шут",
+        "huiles": "Уља",
+        "metaux": "Метали",
+        "meubles": "Намештај",
+        "piles": "Батерије",
+        "plastiques": "Пластика",
+        "platre": "Гипс",
+        "pneus": "Гуме",
+        "textiles": "Текстил",
+        "verre": "Стакло",
+        "verts": "Зелени отпад"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Отворено",
           "closed": "Затворено"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Адреса"
+          },
+          "hours": {
+            "name": "Радно време"
+          },
+          "materials": {
+            "name": "Прихваћени отпад",
+            "state": {
+              "amiante": "Азбест",
+              "bois": "Дрво",
+              "cartons": "Картон",
+              "dangereux": "Опасан отпад",
+              "deee": "Електрични уређаји",
+              "encombrants": "Кабасти отпад",
+              "gravats": "Грађевински шут",
+              "huiles": "Уља",
+              "metaux": "Метали",
+              "meubles": "Намештај",
+              "piles": "Батерије",
+              "plastiques": "Пластика",
+              "platre": "Гипс",
+              "pneus": "Гуме",
+              "textiles": "Текстил",
+              "verre": "Стакло",
+              "verts": "Зелени отпад"
+            }
+          },
+          "next_change": {
+            "name": "Следећа промена"
+          },
+          "phone": {
+            "name": "Телефон"
+          },
+          "professional_access": {
+            "name": "За фирме",
+            "state": {
+              "true": "Да",
+              "false": "Не"
+            }
+          }
         }
       }
     }

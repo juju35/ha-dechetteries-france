@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Codice postale o dipartimento",
-          "material": "Tipo di rifiuto (bois, gravats, verre…)",
-          "open_now": "Aperto"
+          "material": "Rifiuti accettati"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Luogo già configurato."
-    },
     "error": {
       "empty": "Nessun risultato.",
+      "invalid_area": "Inserisci un codice postale o un numero di dipartimento."
+    },
+    "abort": {
+      "already_configured": "Luogo già configurato.",
       "cannot_connect": "Elenco non disponibile."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Amianto",
+        "bois": "Legno",
+        "cartons": "Cartone",
+        "dangereux": "Rifiuti pericolosi",
+        "deee": "Apparecchi elettrici",
+        "encombrants": "Ingombranti",
+        "gravats": "Macerie",
+        "huiles": "Oli",
+        "metaux": "Metalli",
+        "meubles": "Mobili",
+        "piles": "Pile",
+        "plastiques": "Plastica",
+        "platre": "Gesso",
+        "pneus": "Pneumatici",
+        "textiles": "Tessili",
+        "verre": "Vetro",
+        "verts": "Sfalci e potature"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Aperto",
           "closed": "Chiuso"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Indirizzo"
+          },
+          "hours": {
+            "name": "Orari"
+          },
+          "materials": {
+            "name": "Rifiuti accettati",
+            "state": {
+              "amiante": "Amianto",
+              "bois": "Legno",
+              "cartons": "Cartone",
+              "dangereux": "Rifiuti pericolosi",
+              "deee": "Apparecchi elettrici",
+              "encombrants": "Ingombranti",
+              "gravats": "Macerie",
+              "huiles": "Oli",
+              "metaux": "Metalli",
+              "meubles": "Mobili",
+              "piles": "Pile",
+              "plastiques": "Plastica",
+              "platre": "Gesso",
+              "pneus": "Pneumatici",
+              "textiles": "Tessili",
+              "verre": "Vetro",
+              "verts": "Sfalci e potature"
+            }
+          },
+          "next_change": {
+            "name": "Prossimo cambio"
+          },
+          "phone": {
+            "name": "Telefono"
+          },
+          "professional_access": {
+            "name": "Aperto ai professionisti",
+            "state": {
+              "true": "Sì",
+              "false": "No"
+            }
+          }
         }
       }
     }

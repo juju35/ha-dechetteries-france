@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Postleitzahl oder Département",
-          "material": "Abfallart (bois, gravats, verre…)",
-          "open_now": "Geöffnet"
+          "material": "Angenommene Abfälle"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Dieser Ort ist bereits eingerichtet."
-    },
     "error": {
       "empty": "Keine Treffer.",
+      "invalid_area": "Geben Sie eine Postleitzahl oder eine Départementnummer ein."
+    },
+    "abort": {
+      "already_configured": "Dieser Ort ist bereits eingerichtet.",
       "cannot_connect": "Verzeichnis nicht verfügbar."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Asbest",
+        "bois": "Holz",
+        "cartons": "Karton",
+        "dangereux": "Sonderabfall",
+        "deee": "Elektrogeräte",
+        "encombrants": "Sperrmüll",
+        "gravats": "Bauschutt",
+        "huiles": "Öle",
+        "metaux": "Metalle",
+        "meubles": "Möbel",
+        "piles": "Batterien",
+        "plastiques": "Kunststoffe",
+        "platre": "Gips",
+        "pneus": "Reifen",
+        "textiles": "Textilien",
+        "verre": "Glas",
+        "verts": "Grünabfall"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Geöffnet",
           "closed": "Geschlossen"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adresse"
+          },
+          "hours": {
+            "name": "Öffnungszeiten"
+          },
+          "materials": {
+            "name": "Angenommene Abfälle",
+            "state": {
+              "amiante": "Asbest",
+              "bois": "Holz",
+              "cartons": "Karton",
+              "dangereux": "Sonderabfall",
+              "deee": "Elektrogeräte",
+              "encombrants": "Sperrmüll",
+              "gravats": "Bauschutt",
+              "huiles": "Öle",
+              "metaux": "Metalle",
+              "meubles": "Möbel",
+              "piles": "Batterien",
+              "plastiques": "Kunststoffe",
+              "platre": "Gips",
+              "pneus": "Reifen",
+              "textiles": "Textilien",
+              "verre": "Glas",
+              "verts": "Grünabfall"
+            }
+          },
+          "next_change": {
+            "name": "Nächste Änderung"
+          },
+          "phone": {
+            "name": "Telefon"
+          },
+          "professional_access": {
+            "name": "Für Gewerbe",
+            "state": {
+              "true": "Ja",
+              "false": "Nein"
+            }
+          }
         }
       }
     }

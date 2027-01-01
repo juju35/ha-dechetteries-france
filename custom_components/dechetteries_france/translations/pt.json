@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Código postal ou departamento",
-          "material": "Tipo de resíduo (bois, gravats, verre…)",
-          "open_now": "Aberto"
+          "material": "Resíduos aceites"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Local já configurado."
-    },
     "error": {
       "empty": "Sem resultados.",
+      "invalid_area": "Introduza um código postal ou um número de departamento."
+    },
+    "abort": {
+      "already_configured": "Local já configurado.",
       "cannot_connect": "Diretório indisponível."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Amianto",
+        "bois": "Madeira",
+        "cartons": "Cartão",
+        "dangereux": "Resíduos perigosos",
+        "deee": "Aparelhos elétricos",
+        "encombrants": "Objetos volumosos",
+        "gravats": "Entulho",
+        "huiles": "Óleos",
+        "metaux": "Metais",
+        "meubles": "Móveis",
+        "piles": "Pilhas",
+        "plastiques": "Plásticos",
+        "platre": "Gesso",
+        "pneus": "Pneus",
+        "textiles": "Têxteis",
+        "verre": "Vidro",
+        "verts": "Resíduos verdes"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Aberto",
           "closed": "Fechado"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Morada"
+          },
+          "hours": {
+            "name": "Horário"
+          },
+          "materials": {
+            "name": "Resíduos aceites",
+            "state": {
+              "amiante": "Amianto",
+              "bois": "Madeira",
+              "cartons": "Cartão",
+              "dangereux": "Resíduos perigosos",
+              "deee": "Aparelhos elétricos",
+              "encombrants": "Objetos volumosos",
+              "gravats": "Entulho",
+              "huiles": "Óleos",
+              "metaux": "Metais",
+              "meubles": "Móveis",
+              "piles": "Pilhas",
+              "plastiques": "Plásticos",
+              "platre": "Gesso",
+              "pneus": "Pneus",
+              "textiles": "Têxteis",
+              "verre": "Vidro",
+              "verts": "Resíduos verdes"
+            }
+          },
+          "next_change": {
+            "name": "Próxima mudança"
+          },
+          "phone": {
+            "name": "Telefone"
+          },
+          "professional_access": {
+            "name": "Aberto a profissionais",
+            "state": {
+              "true": "Sim",
+              "false": "Não"
+            }
+          }
         }
       }
     }

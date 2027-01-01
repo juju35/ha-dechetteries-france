@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Cod poștal sau departament",
-          "material": "Tip de deșeu (bois, gravats, verre…)",
-          "open_now": "Deschis"
+          "material": "Deșeuri acceptate"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Locația este deja configurată."
-    },
     "error": {
       "empty": "Niciun rezultat.",
+      "invalid_area": "Introduceți un cod poștal sau un număr de departament."
+    },
+    "abort": {
+      "already_configured": "Locația este deja configurată.",
       "cannot_connect": "Catalog indisponibil."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Azbest",
+        "bois": "Lemn",
+        "cartons": "Carton",
+        "dangereux": "Deșeuri periculoase",
+        "deee": "Aparate electrice",
+        "encombrants": "Deșeuri voluminoase",
+        "gravats": "Moloz",
+        "huiles": "Uleiuri",
+        "metaux": "Metale",
+        "meubles": "Mobilă",
+        "piles": "Baterii",
+        "plastiques": "Plastic",
+        "platre": "Ghips",
+        "pneus": "Anvelope",
+        "textiles": "Textile",
+        "verre": "Sticlă",
+        "verts": "Deșeuri verzi"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Deschis",
           "closed": "Închis"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adresă"
+          },
+          "hours": {
+            "name": "Program"
+          },
+          "materials": {
+            "name": "Deșeuri acceptate",
+            "state": {
+              "amiante": "Azbest",
+              "bois": "Lemn",
+              "cartons": "Carton",
+              "dangereux": "Deșeuri periculoase",
+              "deee": "Aparate electrice",
+              "encombrants": "Deșeuri voluminoase",
+              "gravats": "Moloz",
+              "huiles": "Uleiuri",
+              "metaux": "Metale",
+              "meubles": "Mobilă",
+              "piles": "Baterii",
+              "plastiques": "Plastic",
+              "platre": "Ghips",
+              "pneus": "Anvelope",
+              "textiles": "Textile",
+              "verre": "Sticlă",
+              "verts": "Deșeuri verzi"
+            }
+          },
+          "next_change": {
+            "name": "Următoarea schimbare"
+          },
+          "phone": {
+            "name": "Telefon"
+          },
+          "professional_access": {
+            "name": "Acces pentru profesioniști",
+            "state": {
+              "true": "Da",
+              "false": "Nu"
+            }
+          }
         }
       }
     }

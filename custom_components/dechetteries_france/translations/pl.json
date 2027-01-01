@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Kod pocztowy lub departament",
-          "material": "Rodzaj odpadów (bois, gravats, verre…)",
-          "open_now": "Otwarte"
+          "material": "Przyjmowane odpady"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Ta lokalizacja jest już skonfigurowana."
-    },
     "error": {
       "empty": "Brak wyników.",
+      "invalid_area": "Podaj kod pocztowy lub numer departamentu."
+    },
+    "abort": {
+      "already_configured": "Ta lokalizacja jest już skonfigurowana.",
       "cannot_connect": "Katalog niedostępny."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Azbest",
+        "bois": "Drewno",
+        "cartons": "Karton",
+        "dangereux": "Odpady niebezpieczne",
+        "deee": "Elektrośmieci",
+        "encombrants": "Odpady wielkogabarytowe",
+        "gravats": "Gruz",
+        "huiles": "Oleje",
+        "metaux": "Metale",
+        "meubles": "Meble",
+        "piles": "Baterie",
+        "plastiques": "Tworzywa sztuczne",
+        "platre": "Gips",
+        "pneus": "Opony",
+        "textiles": "Tekstylia",
+        "verre": "Szkło",
+        "verts": "Odpady zielone"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Otwarte",
           "closed": "Zamknięte"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Adres"
+          },
+          "hours": {
+            "name": "Godziny otwarcia"
+          },
+          "materials": {
+            "name": "Przyjmowane odpady",
+            "state": {
+              "amiante": "Azbest",
+              "bois": "Drewno",
+              "cartons": "Karton",
+              "dangereux": "Odpady niebezpieczne",
+              "deee": "Elektrośmieci",
+              "encombrants": "Odpady wielkogabarytowe",
+              "gravats": "Gruz",
+              "huiles": "Oleje",
+              "metaux": "Metale",
+              "meubles": "Meble",
+              "piles": "Baterie",
+              "plastiques": "Tworzywa sztuczne",
+              "platre": "Gips",
+              "pneus": "Opony",
+              "textiles": "Tekstylia",
+              "verre": "Szkło",
+              "verts": "Odpady zielone"
+            }
+          },
+          "next_change": {
+            "name": "Następna zmiana"
+          },
+          "phone": {
+            "name": "Telefon"
+          },
+          "professional_access": {
+            "name": "Dla firm",
+            "state": {
+              "true": "Tak",
+              "false": "Nie"
+            }
+          }
         }
       }
     }

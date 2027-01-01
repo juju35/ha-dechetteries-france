@@ -2,10 +2,10 @@
   "config": {
     "step": {
       "user": {
+        "title": "Recycling Centres France",
         "data": {
           "area": "Ταχυδρομικός κώδικας ή νομός",
-          "material": "Είδος αποβλήτων (bois, gravats, verre…)",
-          "open_now": "Ανοιχτό"
+          "material": "Αποδεκτά απόβλητα"
         }
       },
       "location": {
@@ -15,12 +15,36 @@
         }
       }
     },
-    "abort": {
-      "already_configured": "Η τοποθεσία έχει ήδη προστεθεί."
-    },
     "error": {
       "empty": "Δεν βρέθηκε σημείο.",
+      "invalid_area": "Εισαγάγετε ταχυδρομικό κώδικα ή αριθμό νομού."
+    },
+    "abort": {
+      "already_configured": "Η τοποθεσία έχει ήδη προστεθεί.",
       "cannot_connect": "Ο κατάλογος δεν είναι διαθέσιμος."
+    }
+  },
+  "selector": {
+    "material": {
+      "options": {
+        "amiante": "Αμίαντος",
+        "bois": "Ξύλο",
+        "cartons": "Χαρτόνι",
+        "dangereux": "Επικίνδυνα απόβλητα",
+        "deee": "Ηλεκτρικές συσκευές",
+        "encombrants": "Ογκώδη",
+        "gravats": "Μπάζα",
+        "huiles": "Λάδια",
+        "metaux": "Μέταλλα",
+        "meubles": "Έπιπλα",
+        "piles": "Μπαταρίες",
+        "plastiques": "Πλαστικά",
+        "platre": "Γύψος",
+        "pneus": "Ελαστικά",
+        "textiles": "Υφάσματα",
+        "verre": "Γυαλί",
+        "verts": "Πράσινα απόβλητα"
+      }
     }
   },
   "entity": {
@@ -29,6 +53,49 @@
         "state": {
           "open": "Ανοιχτό",
           "closed": "Κλειστό"
+        },
+        "state_attributes": {
+          "address": {
+            "name": "Διεύθυνση"
+          },
+          "hours": {
+            "name": "Ωράριο"
+          },
+          "materials": {
+            "name": "Αποδεκτά απόβλητα",
+            "state": {
+              "amiante": "Αμίαντος",
+              "bois": "Ξύλο",
+              "cartons": "Χαρτόνι",
+              "dangereux": "Επικίνδυνα απόβλητα",
+              "deee": "Ηλεκτρικές συσκευές",
+              "encombrants": "Ογκώδη",
+              "gravats": "Μπάζα",
+              "huiles": "Λάδια",
+              "metaux": "Μέταλλα",
+              "meubles": "Έπιπλα",
+              "piles": "Μπαταρίες",
+              "plastiques": "Πλαστικά",
+              "platre": "Γύψος",
+              "pneus": "Ελαστικά",
+              "textiles": "Υφάσματα",
+              "verre": "Γυαλί",
+              "verts": "Πράσινα απόβλητα"
+            }
+          },
+          "next_change": {
+            "name": "Επόμενη αλλαγή"
+          },
+          "phone": {
+            "name": "Τηλέφωνο"
+          },
+          "professional_access": {
+            "name": "Για επαγγελματίες",
+            "state": {
+              "true": "Ναι",
+              "false": "Όχι"
+            }
+          }
         }
       }
     }
