@@ -1,5 +1,5 @@
 (() => {
-const DECHETTERIES_FRANCE_CARD_VERSION = '1.0.0';
+const DECHETTERIES_FRANCE_CARD_VERSION = '1.0.1';
 // ── Card picker: light previews ──────────────────────────────────────────────
 // Home Assistant's card picker builds a live preview of every card registered with `preview: true`, all at once and
 // with no lazy loading. A preview here is drawn only once it scrolls into view: the picker calls getStubConfig() right
@@ -74,7 +74,8 @@ const DEFAULTS = { illustration: true, illustration_theme: "auto", zoom: true };
 const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
 const EXPAND = "M10,21V19H6.41L10.91,14.5L9.5,13.09L5,17.59V14H3V21H10M14.5,10.91L19,6.41V10H21V3H14V5H17.59L13.09,9.5L14.5,10.91Z";
 const COLLAPSE = "M19.5,3.09L15,7.59V4H13V11H20V9H16.41L20.91,4.5L19.5,3.09M4,13V15H7.59L3.09,19.5L4.5,20.91L9,16.41V20H11V13H4Z";
-const BADGE = `<svg width="40" height="40" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="20" fill="#14675c"/><path stroke="#d4ffa8" stroke-width="4" fill="none" d="M11 21 20 7l7 11m6 5-5 9H13m-4-3-3-5 3-5"/><path fill="#d4ffa8" d="m22 18 9 4-1-10M15 27l-8 5 8 5M3 19l10-6 1 11"/></svg>`;
+// mdi:recycle, in the colour of the state.
+const BADGE = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.82,15.42L19.32,19.75C18.83,20.61 17.92,21.06 17,21H15V23L12.5,18.5L15,14V16H17.82L15.6,12.15L19.93,9.65L21.73,12.77C22.25,13.54 22.32,14.57 21.82,15.42M9.21,3.06H14.21C15.19,3.06 16.04,3.63 16.45,4.45L17.45,6.19L19.18,5.19L16.54,9.6L11.39,9.69L13.12,8.69L11.71,6.24L9.5,10.09L5.16,7.59L6.96,4.47C7.37,3.64 8.22,3.06 9.21,3.06M5.05,19.76L2.55,15.43C2.06,14.58 2.13,13.56 2.64,12.79L3.64,11.06L1.91,10.06L7.05,10.14L9.7,14.56L7.97,13.56L6.56,16H11V21H7.4C6.47,21.07 5.55,20.61 5.05,19.76Z"/></svg>`;
 
 const STRINGS = {
   en: {"ed_title": "Title", "ed_illustration": "Show illustration", "ed_illustration_theme": "Illustration theme", "ed_zoom": "Detail button", "theme_auto": "Automatic (follows the theme)", "theme_day": "Day", "theme_night": "Night", "zoom_in": "Show the full card", "zoom_out": "Back to the compact view", "ed_entity": "Entity", "until": "until {time}"},
@@ -150,6 +151,7 @@ ha-card { display: block; overflow: hidden; position: relative; container: dfcar
   width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
   color: var(--c, var(--accent)); background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent);
 }
+.badge .icon { width: 22px; height: 22px; }
 .titles { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .trow { display: flex; align-items: center; gap: 7px; min-width: 0; }
 .name { font-size: 16px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }

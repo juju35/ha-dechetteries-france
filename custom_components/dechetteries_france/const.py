@@ -3,7 +3,7 @@
 from typing import Final
 
 DOMAIN: Final = "dechetteries_france"
-VERSION: Final = "1.0.0"
+VERSION: Final = "1.0.1"
 CONF_PLACE: Final = "place"
 ATTRIBUTION: Final = (
     "© OpenStreetMap contributors; ADEME – SINOE®; ADEME – Que faire de mes objets et déchets (ODbL 1.0)"
